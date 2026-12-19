@@ -4,8 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>首岩创客社 - 长乐一中</title>
-<link rel="icon" type="image/jpeg" href="images/cks_logo.jpg">
-<link rel="apple-touch-icon" href="images/cks_logo.jpg">
+<meta name="description" content="长乐一中首岩创客社招新官网：社团提供 3D 建模与打印、越疆机械臂、VR 体验等动手创造平台，欢迎加入，在创造与学习中相互成就。">
+<meta name="keywords" content="长乐一中,首岩创客社,创客社,创客,3D打印,机械臂,VR,学生社团,招新">
+<meta name="author" content="长乐一中首岩创客社">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="canonical" href="https://clyzcks.github.io/gw/">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="首岩创客社 - 长乐一中">
+<meta property="og:description" content="长乐一中首岩创客社招新官网：3D 建模打印、机械臂、VR 体验，加入我们，让创造发生。">
+<meta property="og:url" content="https://clyzcks.github.io/gw/">
+<meta property="og:image" content="https://clyzcks.github.io/gw/favicon-512x512.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="首岩创客社 - 长乐一中">
+<meta name="twitter:description" content="长乐一中首岩创客社招新官网：加入我们，让创造发生。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"长乐一中首岩创客社","alternateName":"首岩创客社","url":"https://clyzcks.github.io/gw/","logo":"https://clyzcks.github.io/gw/favicon-512x512.png","foundingDate":"2018","parentOrganization":{"@type":"EducationalOrganization","name":"长乐一中","url":"https://www.fjclyz.cn/"},"sameAs":["https://space.bilibili.com/1249657163","https://www.fjclyz.cn/"]}
+</script>
 <style>
 /* SECTION: tokens */
 :root{
@@ -413,6 +434,14 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
   .stats{grid-template-columns:repeat(2,1fr);gap:14px}
   .anim-toggle{right:16px;bottom:16px}
 }
+
+/* SECTION: prefers-reduced-motion —— 尊重系统"减弱动态效果"偏好 */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .badge-stage,.reveal{opacity:1 !important;transform:none !important;animation-play-state:running !important}
+  #preloader{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -452,9 +481,9 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
 <!-- SECTION: hero -->
 <header class="hero" id="home">
   <div class="badge-stage" id="badgeStage">
-    <img class="badge-fed" alt="长乐一中社团联合会标识" data-image="images/stlhh_logo.jpg">
-    <img class="badge-school" alt="长乐一中校徽" data-image="images/clyz_logo.png">
-    <img class="badge-club" alt="长乐一中创客社社徽" data-image="images/cks_logo.jpg">
+    <img class="badge-fed" alt="长乐一中社团联合会标识" data-image="images/stlhh_logo.jpg" width="640" height="640" fetchpriority="high">
+    <img class="badge-school" alt="长乐一中校徽" data-image="images/clyz_logo.png" width="400" height="400" fetchpriority="high">
+    <img class="badge-club" alt="长乐一中创客社社徽" data-image="images/cks_logo.jpg" width="500" height="500" fetchpriority="high">
     <span class="collab-x" aria-label="联名合作">×</span>
   </div>
   <h1>加入我们，让创造发生</h1>
@@ -472,7 +501,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
  
 <!-- SECTION: life -->
 <section class="life" id="life">
-  <img class="life-bg" alt="绘图仪正在纸上绘制“创客社”字样" data-image="images/create.jpg" loading="lazy" decoding="async">
+  <img class="life-bg" alt="绘图仪正在纸上绘制“创客社”字样" data-image="images/create.jpg" width="696" height="928" loading="lazy" decoding="async">
   <div class="life-dim"></div>
   <div class="life-content">
     <div class="life-head reveal">
@@ -491,18 +520,18 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
  
 <!-- SECTION: join -->
 <section class="life join-hero" id="join">
-  <img class="life-bg" alt="社员们在电脑前学习实践" data-image="images/study.jpg" loading="lazy" decoding="async">
+  <img class="life-bg" alt="社员们在电脑前学习实践" data-image="images/study.jpg" width="320" height="426" loading="lazy" decoding="async">
   <div class="life-dim"></div>
   <div class="life-content">
     <div class="life-head reveal">
       <p class="life-eyebrow">在创客社学习</p>
       <h2 class="life-title">加入我们<br>共同缔造精彩的社团</h2>
       <p class="life-sub">探索精彩丰富的社团课，以及令人振奋的社团比赛，帮助你拓展视野。</p>
-      <a target="_blank" class="btn-white" href="https://h5.qzone.qq.com/universal-share/share?busi_data={%22share_id%22:%22795bcc4e-cacb-11f1-9955-5254004610ce%22,%22err_code%22:0,%22err_msg%22:%22%22,%22need_break%22:false,%22tips%22:{},%22FeedActionDomainType%22:1,%22BannerType%22:0}&data=MVSSw-sG8u4ErsBQDENgE0sVoIoJ9KIoOTr0xXAnRyrdueODt63Uu8NHSFOLWaJcjPa_O40cEICNGxtH22JQ4QBPywDiML1dtbqNpLF470wTBzaoW23WQyBEzP9XK5FXpPAvtG5kMjIQ5YGZ9RxwSWalF7Jm2ICHfqJWkBpiZtxMr__pTVtvN1aK1V468yB2q3CL_5c2zlI1h_pT0MuOJZa3EwotOwRApG6ALDOBjgZ2sDKCzFds-ynZq4vyr9RsPMOl-NVru4C0pp33v2QOxjK5oGXRAyTGKx4JdDlzsYk9bB9KpCD0vaaBxR42tMb8LTHbkukSTFwuU06Ku1eeA2SNGWIvY7h8X_74jkao_PeIk1ronGjRpw0-X7XfhkS9T5alXhhyAzlU2DZspU85euxqgncq_SX-ysSGSb0D48VP5XCW5RvmJG7rqjglM60FBwo_viQ9Qe0XFAafykiqJUlwhiMK7QY4dV385SvWvMs&svctype=1&tempid=h5_feed&feed_action_domain_type=1&banner_type=0">了解创客社的活动</a>
+      <a target="_blank" rel="noopener noreferrer" class="btn-white" href="https://h5.qzone.qq.com/universal-share/share?busi_data={%22share_id%22:%22795bcc4e-cacb-11f1-9955-5254004610ce%22,%22err_code%22:0,%22err_msg%22:%22%22,%22need_break%22:false,%22tips%22:{},%22FeedActionDomainType%22:1,%22BannerType%22:0}&data=MVSSw-sG8u4ErsBQDENgE0sVoIoJ9KIoOTr0xXAnRyrdueODt63Uu8NHSFOLWaJcjPa_O40cEICNGxtH22JQ4QBPywDiML1dtbqNpLF470wTBzaoW23WQyBEzP9XK5FXpPAvtG5kMjIQ5YGZ9RxwSWalF7Jm2ICHfqJWkBpiZtxMr__pTVtvN1aK1V468yB2q3CL_5c2zlI1h_pT0MuOJZa3EwotOwRApG6ALDOBjgZ2sDKCzFds-ynZq4vyr9RsPMOl-NVru4C0pp33v2QOxjK5oGXRAyTGKx4JdDlzsYk9bB9KpCD0vaaBxR42tMb8LTHbkukSTFwuU06Ku1eeA2SNGWIvY7h8X_74jkao_PeIk1ronGjRpw0-X7XfhkS9T5alXhhyAzlU2DZspU85euxqgncq_SX-ysSGSb0D48VP5XCW5RvmJG7rqjglM60FBwo_viQ9Qe0XFAafykiqJUlwhiMK7QY4dV385SvWvMs&svctype=1&tempid=h5_feed&feed_action_domain_type=1&banner_type=0">了解创客社的活动</a>
     </div>
     <div class="life-foot reveal">
       <p class="life-q">“从入门到参赛，创客社陪你把热爱变成特长。”</p>
-      <a target="_blank" class="btn-white" href="https://qun.qq.com/universal-share/share?ac=1&authKey=DCOCjFO00BFqEnDr7hic0aAdpzCyRUj3dXZR05vjH8liqvwwzOPZaf6qnOtnMaU0&busi_data=eyJncm91cENvZGUiOiIxMTI0Nzg5MTkxIiwidG9rZW4iOiIxR3NzeVFJaC9LbmJUbGVLN3h3eW92SVFKRDgxMDFLdWNSYVNUK2lkQ1VkbXBmK2NPZjdZOWpXSTBoa0lqdXBaIiwidWluIjoiMzI0NDEzOTgyNyJ9&data=nKLWZLrpFgcHAYWiwsPzdGtbpITmUH_ivDVqo5t4616YErhE9nbewKIWKrHgE31hRfWxY29jmb2PlE3bVuyVBw&svctype=4&tempid=h5_group_info">加入社群</a>
+      <a target="_blank" rel="noopener noreferrer" class="btn-white" href="https://qun.qq.com/universal-share/share?ac=1&authKey=DCOCjFO00BFqEnDr7hic0aAdpzCyRUj3dXZR05vjH8liqvwwzOPZaf6qnOtnMaU0&busi_data=eyJncm91cENvZGUiOiIxMTI0Nzg5MTkxIiwidG9rZW4iOiIxR3NzeVFJaC9LbmJUbGVLN3h3eW92SVFKRDgxMDFLdWNSYVNUK2lkQ1VkbXBmK2NPZjdZOWpXSTBoa0lqdXBaIiwidWluIjoiMzI0NDEzOTgyNyJ9&data=nKLWZLrpFgcHAYWiwsPzdGtbpITmUH_ivDVqo5t4616YErhE9nbewKIWKrHgE31hRfWxY29jmb2PlE3bVuyVBw&svctype=4&tempid=h5_group_info">加入社群</a>
       <a href="#about" class="life-link">了解创客社的理念<span class="chev">›</span></a>
     </div>
   </div>
@@ -538,7 +567,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
       </div>
       <h3>3D 建模</h3>
       <p>从零开始学习三维设计，把你的构想在屏幕上一步步搭建出来。</p>
-      <a class="link-more" href="https://clyzcks.github.io/3done/" target="_blank">进一步了解<span class="chev">›</span></a>
+      <a class="link-more" href="https://clyzcks.github.io/3done/" target="_blank" rel="noopener noreferrer">进一步了解<span class="chev">›</span></a>
     </div>
     <div class="equip-card">
       <div class="value-icon">
@@ -546,7 +575,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
       </div>
       <h3>3D 打印</h3>
       <p>优秀的建模作品可以直接打印成实物，让创意真正握在手里。</p>
-      <a class="link-more" href="https://bambulab.cn/zh-cn/download/studio" target="_blank">进一步了解<span class="chev">›</span></a>
+      <a class="link-more" href="https://bambulab.cn/zh-cn/download/studio" target="_blank" rel="noopener noreferrer">进一步了解<span class="chev">›</span></a>
     </div>
     <div class="equip-card">
       <div class="value-icon">
@@ -554,7 +583,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
       </div>
       <h3>机械臂</h3>
       <p>亲手操控越疆 Magician 机械臂，体验自动化与智能制造的乐趣。</p>
-      <a class="link-more" href="https://www.dobot.cn/service/download-center?keyword=&products%5B%5D=316" target="_blank">进一步了解<span class="chev">›</span></a>
+      <a class="link-more" href="https://www.dobot.cn/service/download-center?keyword=&products%5B%5D=316" target="_blank" rel="noopener noreferrer">进一步了解<span class="chev">›</span></a>
     </div>
     <div class="equip-card">
       <div class="value-icon">
@@ -562,7 +591,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
       </div>
       <h3>VR 体验</h3>
       <p>戴上头显进入虚拟世界，在沉浸式空间里探索不一样的课堂。</p>
-      <a class="link-more" href="https://www.vive.com/cn/setup/" target="_blank">进一步了解<span class="chev">›</span></a>
+      <a class="link-more" href="https://www.vive.com/cn/setup/" target="_blank" rel="noopener noreferrer">进一步了解<span class="chev">›</span></a>
     </div>
   </div>
   <div class="equip-nav">
@@ -593,29 +622,29 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
         <button aria-expanded="false"><span>参与</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul>
           <li><a href="#join">加入我们</a></li>
-          <li><a target="_blank" href="https://m.qpic.cn/psc?/V11h0oys1DvDZO/bqQfVz5yrrGYSXMvKr.cqc2C0O1.uoVWabGR8CINbPYTnRBbWwvjBP81w8EZJF7zsPL.Ex.MGqHDZGjsXl*Jh8c4JT9.zwPCC7GRrLLI5uo!/b&ek=1&kp=1&pt=0&bo=DAW4BgwFuAYBACc!&tl=1&vuin=3144918069&tm=1794636000&dis_t=1794636548&dis_k=f164f12d9e564ced432ced309397258a#sce=15-1-1&rf=v1_wx_sq_8.9.25_0_app_a-311-0">招新公告</a></li>
-          <li><a target="_blank" href="https://h5.qzone.qq.com/universal-share/share?busi_data={%22share_id%22:%22795bcc4e-cacb-11f1-9955-5254004610ce%22,%22err_code%22:0,%22err_msg%22:%22%22,%22need_break%22:false,%22tips%22:{},%22FeedActionDomainType%22:1,%22BannerType%22:0}&data=MVSSw-sG8u4ErsBQDENgE0sVoIoJ9KIoOTr0xXAnRyrdueODt63Uu8NHSFOLWaJcjPa_O40cEICNGxtH22JQ4QBPywDiML1dtbqNpLF470wTBzaoW23WQyBEzP9XK5FXpPAvtG5kMjIQ5YGZ9RxwSWalF7Jm2ICHfqJWkBpiZtxMr__pTVtvN1aK1V468yB2q3CL_5c2zlI1h_pT0MuOJZa3EwotOwRApG6ALDOBjgZ2sDKCzFds-ynZq4vyr9RsPMOl-NVru4C0pp33v2QOxjK5oGXRAyTGKx4JdDlzsYk9bB9KpCD0vaaBxR42tMb8LTHbkukSTFwuU06Ku1eeA2SNGWIvY7h8X_74jkao_PeIk1ronGjRpw0-X7XfhkS9T5alXhhyAzlU2DZspU85euxqgncq_SX-ysSGSb0D48VP5XCW5RvmJG7rqjglM60FBwo_viQ9Qe0XFAafykiqJUlwhiMK7QY4dV385SvWvMs&svctype=1&tempid=h5_feed&feed_action_domain_type=1&banner_type=0">活动报名</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://m.qpic.cn/psc?/V11h0oys1DvDZO/bqQfVz5yrrGYSXMvKr.cqc2C0O1.uoVWabGR8CINbPYTnRBbWwvjBP81w8EZJF7zsPL.Ex.MGqHDZGjsXl*Jh8c4JT9.zwPCC7GRrLLI5uo!/b&ek=1&kp=1&pt=0&bo=DAW4BgwFuAYBACc!&tl=1&vuin=3144918069&tm=1794636000&dis_t=1794636548&dis_k=f164f12d9e564ced432ced309397258a#sce=15-1-1&rf=v1_wx_sq_8.9.25_0_app_a-311-0">招新公告</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://h5.qzone.qq.com/universal-share/share?busi_data={%22share_id%22:%22795bcc4e-cacb-11f1-9955-5254004610ce%22,%22err_code%22:0,%22err_msg%22:%22%22,%22need_break%22:false,%22tips%22:{},%22FeedActionDomainType%22:1,%22BannerType%22:0}&data=MVSSw-sG8u4ErsBQDENgE0sVoIoJ9KIoOTr0xXAnRyrdueODt63Uu8NHSFOLWaJcjPa_O40cEICNGxtH22JQ4QBPywDiML1dtbqNpLF470wTBzaoW23WQyBEzP9XK5FXpPAvtG5kMjIQ5YGZ9RxwSWalF7Jm2ICHfqJWkBpiZtxMr__pTVtvN1aK1V468yB2q3CL_5c2zlI1h_pT0MuOJZa3EwotOwRApG6ALDOBjgZ2sDKCzFds-ynZq4vyr9RsPMOl-NVru4C0pp33v2QOxjK5oGXRAyTGKx4JdDlzsYk9bB9KpCD0vaaBxR42tMb8LTHbkukSTFwuU06Ku1eeA2SNGWIvY7h8X_74jkao_PeIk1ronGjRpw0-X7XfhkS9T5alXhhyAzlU2DZspU85euxqgncq_SX-ysSGSb0D48VP5XCW5RvmJG7rqjglM60FBwo_viQ9Qe0XFAafykiqJUlwhiMK7QY4dV385SvWvMs&svctype=1&tempid=h5_feed&feed_action_domain_type=1&banner_type=0">活动报名</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>支持</h4>
         <button aria-expanded="false"><span>支持</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul>
-          <li><a href="https://clyzcks.github.io/3done/" target="_blank">3D One</a></li>
-          <li><a href="https://www.dell.com/support/home/zh-cn?app=drivers" target="_blank">Dell 电脑驱动</a></li>
-          <li><a href="https://www.dobot.cn/service/download-center?keyword=&products%5B%5D=316" target="_blank">越疆 Magician</a></li>
-          <li><a href="https://bambulab.cn/zh-cn/download/studio" target="_blank">拓竹切片</a></li>
-          <li><a href="https://www.vive.com/cn/setup/" target="_blank">HTC VR 串流</a></li>
+          <li><a href="https://clyzcks.github.io/3done/" target="_blank" rel="noopener noreferrer">3D One</a></li>
+          <li><a href="https://www.dell.com/support/home/zh-cn?app=drivers" target="_blank" rel="noopener noreferrer">Dell 电脑驱动</a></li>
+          <li><a href="https://www.dobot.cn/service/download-center?keyword=&products%5B%5D=316" target="_blank" rel="noopener noreferrer">越疆 Magician</a></li>
+          <li><a href="https://bambulab.cn/zh-cn/download/studio" target="_blank" rel="noopener noreferrer">拓竹切片</a></li>
+          <li><a href="https://www.vive.com/cn/setup/" target="_blank" rel="noopener noreferrer">HTC VR 串流</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>联系</h4>
         <button aria-expanded="false"><span>联系</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul>
-          <li><a href="https://www.fjclyz.cn/" target="_blank">福建省长乐第一中学</a></li>
-          <li><a href="https://qm.qq.com/q/HfBWXUAhqK" target="_blank">QQ 官号</a></li>
+          <li><a href="https://www.fjclyz.cn/" target="_blank" rel="noopener noreferrer">福建省长乐第一中学</a></li>
+          <li><a href="https://qm.qq.com/q/HfBWXUAhqK" target="_blank" rel="noopener noreferrer">QQ 官号</a></li>
           <li><a href="mailto:3144918069@qq.com">邮箱地址</a></li>
-          <li><a href="https://space.bilibili.com/1249657163" target="_blank">哔哩哔哩</a></li>
+          <li><a href="https://space.bilibili.com/1249657163" target="_blank" rel="noopener noreferrer">哔哩哔哩</a></li>
         </ul>
       </div>
     </div>
