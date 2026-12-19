@@ -700,7 +700,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
     }, function(){});
   }
   function hold(ms){
-    var a = stage.animate([{opacity:1},{opacity:1}], {duration:ms, fill:'forwards'});
+    var a = stage.animate([{filter:'none'},{filter:'none'}], {duration:ms, fill:'forwards'});
     track(a);
     return a.finished.then(function(){
       running.delete(a);
