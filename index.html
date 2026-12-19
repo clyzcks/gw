@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>首岩创客社 - 长乐一中</title>
+<link rel="icon" type="image/jpeg" href="images/cks_logo.jpg">
+<link rel="apple-touch-icon" href="images/cks_logo.jpg">
 <style>
 /* SECTION: tokens */
 :root{
@@ -378,6 +380,30 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
 @media (min-width:835px){
   .footer-col button{pointer-events:none}
 }
+/* SECTION: preloader —— 关键图片加载完成前保持全屏黑屏 */
+#preloader{position:fixed;inset:0;background:#000;z-index:100000;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+#preloader.hidden{opacity:0;pointer-events:none}
+.preloader-ring{width:34px;height:34px;border:3px solid rgba(245,245,247,.18);border-top-color:#f5f5f7;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 图片未就绪时，首屏徽标/标题/按钮的入场动画冻结在起始帧（不可见） */
+body:not(.ready) .badge-stage,
+body:not(.ready) .hero h1,
+body:not(.ready) .hero .btn-white{animation-play-state:paused}
+/* SECTION: dividers —— 菜单与板块分割线 */
+.localnav{border-bottom:1px solid rgba(255,255,255,.12)}
+.localnav.open,.localnav.over-light{border-bottom-color:rgba(255,255,255,.16)}
+.statement,.life,.section,.footer{border-top:1px solid rgba(128,128,128,.18)}
+.section.alt{border-top-color:rgba(0,0,0,.08)}
+/* SECTION: placeholder-toast —— 点击空链接时底部显示的"敬请期待"小胶囊 */
+#placeholderToast{
+  position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);z-index:100001;
+  background:rgba(29,29,31,.92);color:#f5f5f7;font-size:14px;font-weight:500;letter-spacing:.02em;
+  padding:10px 22px;border-radius:980px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;
+}
+#placeholderToast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:600px){
   .hero{padding:88px 20px 76px}
   .badge-stage{margin-bottom:34px}
@@ -391,6 +417,9 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
 </head>
 <body>
  
+<div id="preloader" role="status" aria-label="页面加载中"><div class="preloader-ring"></div></div>
+<div id="placeholderToast" role="status" aria-live="polite">敬请期待</div>
+
 <!-- SECTION: localnav -->
 <nav class="localnav" id="localnav">
   <div class="localnav-inner">
@@ -438,7 +467,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
  
 <!-- SECTION: statement -->
 <section class="statement">
-  <p class="reveal">这里凝聚起每个人的创造力，大家秉承着共同的好奇心，一起把想法变成现实。在创客社，你不只是加入一个社团，更会为我们带来精彩新思维。</p>
+  <p class="reveal">这里凝聚起每个人的创造力，大家秉承着共同的好奇心，一起把想法变成现实。在创客社，你不只是加入一个社团，更会收获全新的思维方式。</p>
 </section>
  
 <!-- SECTION: life -->
@@ -449,7 +478,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
     <div class="life-head reveal">
       <p class="life-eyebrow">在创客社创造</p>
       <h2 class="life-title">加入我们<br>在创造中相互成就</h2>
-      <p class="life-sub">在这里，你可以尽情展现自我，不断实现成长和发展。</p>
+      <p class="life-sub">在这里，你的每一个点子都有机会被亲手实现。</p>
       <a href="members.html" class="btn-white">了解创客社的负责人</a>
     </div>
     <div class="life-foot reveal">
@@ -472,7 +501,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
       <a target="_blank" class="btn-white" href="https://h5.qzone.qq.com/universal-share/share?busi_data={%22share_id%22:%22795bcc4e-cacb-11f1-9955-5254004610ce%22,%22err_code%22:0,%22err_msg%22:%22%22,%22need_break%22:false,%22tips%22:{},%22FeedActionDomainType%22:1,%22BannerType%22:0}&data=MVSSw-sG8u4ErsBQDENgE0sVoIoJ9KIoOTr0xXAnRyrdueODt63Uu8NHSFOLWaJcjPa_O40cEICNGxtH22JQ4QBPywDiML1dtbqNpLF470wTBzaoW23WQyBEzP9XK5FXpPAvtG5kMjIQ5YGZ9RxwSWalF7Jm2ICHfqJWkBpiZtxMr__pTVtvN1aK1V468yB2q3CL_5c2zlI1h_pT0MuOJZa3EwotOwRApG6ALDOBjgZ2sDKCzFds-ynZq4vyr9RsPMOl-NVru4C0pp33v2QOxjK5oGXRAyTGKx4JdDlzsYk9bB9KpCD0vaaBxR42tMb8LTHbkukSTFwuU06Ku1eeA2SNGWIvY7h8X_74jkao_PeIk1ronGjRpw0-X7XfhkS9T5alXhhyAzlU2DZspU85euxqgncq_SX-ysSGSb0D48VP5XCW5RvmJG7rqjglM60FBwo_viQ9Qe0XFAafykiqJUlwhiMK7QY4dV385SvWvMs&svctype=1&tempid=h5_feed&feed_action_domain_type=1&banner_type=0">了解创客社的活动</a>
     </div>
     <div class="life-foot reveal">
-      <p class="life-q">“在创客社，你可以尽情展现自我，不断实现成长和发展。”</p>
+      <p class="life-q">“从入门到参赛，创客社陪你把热爱变成特长。”</p>
       <a target="_blank" class="btn-white" href="https://qun.qq.com/universal-share/share?ac=1&authKey=DCOCjFO00BFqEnDr7hic0aAdpzCyRUj3dXZR05vjH8liqvwwzOPZaf6qnOtnMaU0&busi_data=eyJncm91cENvZGUiOiIxMTI0Nzg5MTkxIiwidG9rZW4iOiIxR3NzeVFJaC9LbmJUbGVLN3h3eW92SVFKRDgxMDFLdWNSYVNUK2lkQ1VkbXBmK2NPZjdZOWpXSTBoa0lqdXBaIiwidWluIjoiMzI0NDEzOTgyNyJ9&data=nKLWZLrpFgcHAYWiwsPzdGtbpITmUH_ivDVqo5t4616YErhE9nbewKIWKrHgE31hRfWxY29jmb2PlE3bVuyVBw&svctype=4&tempid=h5_group_info">加入社群</a>
       <a href="#about" class="life-link">了解创客社的理念<span class="chev">›</span></a>
     </div>
@@ -486,11 +515,11 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
     <p class="sub">长乐一中首岩创客社成立于 2018 年，是学校最具活力的科技类社团之一。我们致力于培养学生的创新思维、动手能力和团队协作精神。</p>
     <div class="stats">
       <div class="stat">
-        <div class="stat-num" data-target="150">0</div>
+        <div class="stat-num" data-target="150">150+</div>
         <div class="stat-label">社团成员</div>
       </div>
       <div class="stat">
-        <div class="stat-num" data-target="8">0</div>
+        <div class="stat-num" data-target="8" data-dynamic="years">8</div>
         <div class="stat-label">创办年数</div>
       </div>
     </div>
@@ -591,7 +620,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
       </div>
     </div>
     <div class="footer-legal">
-      <p>Copyright © 2026 长乐一中 首岩创客社. 保留所有权利.</p>
+      <p>Copyright © <span id="copyright-year">2026</span> 长乐一中 首岩创客社. 保留所有权利.</p>
     </div>
   </div>
 </footer>
@@ -599,6 +628,9 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
 <!-- SECTION: script -->
 <script>
 (function(){
+  /* SECTION: constants —— 社团成立年份（创办年数 = 当前年份 − 该值，随年份自动增长） */
+  var FOUNDING_YEAR = 2018;
+
   /* SECTION: images */
   document.querySelectorAll('img[data-image]').forEach(function(img){
     img.addEventListener('error', function(){
@@ -685,11 +717,31 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
     await hold(1600); /* 等待入场动画结束 */
     while (true) { await cycle(); }
   }
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    loop();
-  } else {
-    animToggle.style.display = 'none';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { animToggle.style.display = 'none'; }
+
+  /* SECTION: preload —— 首屏徽标图片(社徽/校徽/社联)加载完成后才解除黑屏、播放动画 */
+  var preloader = document.getElementById('preloader');
+  var readyDone = false;
+  function markReady(){
+    if (readyDone) { return; }
+    readyDone = true;
+    document.body.classList.add('ready');
+    if (preloader) {
+      preloader.classList.add('hidden');
+      setTimeout(function(){ if (preloader && preloader.parentNode) { preloader.parentNode.removeChild(preloader); } }, 700);
+    }
+    if (!reduced) { loop(); }
   }
+  function imgReady(img){
+    return new Promise(function(res){
+      if (img.complete) { return res(); }
+      img.addEventListener('load', function(){ res(); }, {once:true});
+      img.addEventListener('error', function(){ res(); }, {once:true});
+    });
+  }
+  Promise.all([imgReady(club), imgReady(school), imgReady(fed)]).then(markReady);
+  setTimeout(markReady, 6000); /* 兜底：网络异常时也不会永久黑屏 */
   animToggle.addEventListener('click', function(){
     paused = !paused;
     running.forEach(function(a){ paused ? a.pause() : a.play(); });
@@ -736,6 +788,23 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
     a.addEventListener('click', closeMobileMenu);
   });
  
+  /* SECTION: placeholder-links —— 占位链接：点击底部弹出"敬请期待"小胶囊 */
+  var phToast = document.getElementById('placeholderToast');
+  var phToastTimer = null;
+  function showPlaceholderToast(msg){
+    if (!phToast) { return; }
+    phToast.textContent = msg || '敬请期待';
+    phToast.classList.add('show');
+    if (phToastTimer) { clearTimeout(phToastTimer); }
+    phToastTimer = setTimeout(function(){ phToast.classList.remove('show'); }, 1800);
+  }
+  document.querySelectorAll('a[href="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      showPlaceholderToast(this.getAttribute('data-placeholder'));
+    });
+  });
+
   /* SECTION: smooth-scroll */
   document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
     anchor.addEventListener('click', function(e){
@@ -760,18 +829,31 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
   }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
  
+  /* SECTION: dynamic-founding-years —— 创办年数随年份自动增加 */
+  (function(){
+    var y = new Date().getFullYear() - FOUNDING_YEAR;
+    document.querySelectorAll('.stat-num[data-dynamic="years"]').forEach(function(el){
+      el.setAttribute('data-target', y);
+      el.textContent = y;
+    });
+  })();
+
   /* SECTION: stats */
   var statObserver = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if (entry.isIntersecting) {
         var el = entry.target;
-        var target = parseInt(el.getAttribute('data-target'), 10);
+        var isYears = el.getAttribute('data-dynamic') === 'years';
+        var target;
+        if (isYears) { target = new Date().getFullYear() - FOUNDING_YEAR; }
+        else { target = parseInt(el.getAttribute('data-target'), 10); }
+        el.textContent = '0';
         var current = 0;
         var increment = target / 60;
         var timer = setInterval(function(){
           current += increment;
           if (current >= target) {
-            el.textContent = target + '+';
+            el.textContent = isYears ? String(target) : (target + '+');
             clearInterval(timer);
           } else {
             el.textContent = Math.floor(current);
@@ -804,6 +886,10 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
   scroller.addEventListener('scroll', updateEquipNav, {passive:true});
   window.addEventListener('resize', updateEquipNav);
   updateEquipNav();
+
+  /* SECTION: copyright-year —— 页脚年份随系统年份自动更新 */
+  var cy = document.getElementById('copyright-year');
+  if (cy) { cy.textContent = new Date().getFullYear(); }
 
   /* SECTION: footer-accordion */
   document.querySelectorAll('.footer-col button').forEach(function(btn){
