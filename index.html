@@ -443,7 +443,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
  
 <!-- SECTION: life -->
 <section class="life" id="life">
-  <img class="life-bg" alt="绘图仪正在纸上绘制“创客社”字样" data-image="images/create.jpg">
+  <img class="life-bg" alt="绘图仪正在纸上绘制“创客社”字样" data-image="images/create.jpg" loading="lazy" decoding="async">
   <div class="life-dim"></div>
   <div class="life-content">
     <div class="life-head reveal">
@@ -462,7 +462,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
  
 <!-- SECTION: join -->
 <section class="life join-hero" id="join">
-  <img class="life-bg" alt="社员们在电脑前学习实践" data-image="images/study.jpg">
+  <img class="life-bg" alt="社员们在电脑前学习实践" data-image="images/study.jpg" loading="lazy" decoding="async">
   <div class="life-dim"></div>
   <div class="life-content">
     <div class="life-head reveal">
@@ -606,6 +606,9 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
       if (ph) { ph.classList.add('img-failed'); }
       img.style.display = 'none';
     });
+    var isBadge = img.classList.contains('badge-school') || img.classList.contains('badge-club') || img.classList.contains('badge-fed');
+    if (!img.hasAttribute('loading') && !isBadge) { img.loading = 'lazy'; }
+    if (!img.hasAttribute('decoding')) { img.decoding = 'async'; }
     img.src = img.dataset.image;
   });
  
