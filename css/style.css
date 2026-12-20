@@ -412,3 +412,7 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
   .badge-stage,.reveal{opacity:1 !important;transform:none !important;animation-play-state:running !important}
   #preloader{display:none !important}
 }
+/* SECTION: failsafe —— 黑屏加载层兜底：万一脚本未运行（本地直接双击打开/资源缺失），
+   全屏黑幕也会在 3s 后自动淡出禁用点击，避免页面永久停在黑屏。正常联网时脚本会提前移除它，不影响效果。 */
+@keyframes preloaderAutoHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+#preloader{animation:preloaderAutoHide .5s ease 3s forwards}
