@@ -32,27 +32,31 @@
 /* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
 body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 
-/* 「创客社负责人」栏：字号调小 + 整栏高度 = 顶栏(48px) + 垂直居中 + 底部分隔线 */
+/* 整页内容统一采用「撑满视口宽度的六列网格」：
+   - 六列 = repeat(6,1fr) 铺满整行；超宽屏到 1440px 封顶居中，常规笔记本/显示器即撑满。
+   - 第 1 列、第 6 列故意留空 = 两侧留白列，留白由网格结构本身保证。
+   - 顶栏下方「创客社负责人」栏与下方内容用同一套六列，左缘全部锁在第 2 条网格线。 */
+
+/* 「创客社负责人」栏：也是六列网格，标题从第2格起 → 与下方「负责人简介」左缘严格对齐；
+   整栏高度 = 顶栏(48px)，垂直居中，底部分隔线 */
 .lead-head{
-  max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px);
-  height:48px;display:flex;align-items:center;
+  width:100%;max-width:1440px;margin:0 auto;padding:0;
+  height:48px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:center;
   border-bottom:1px solid #d2d2d7;
 }
-.lead-head h1{margin:0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em}
+.lead-head h1{grid-column:2 / 7;margin:0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em}
 
-/* 内容区：网页竖切六格。一个 grid 等分 6 列。
-   关键点：简介 / 姓氏图块 / 姓名 / 职责 都作为同一个 grid 的直接子项，
-   列起点统一 = 第 2 条网格线 → 四者左边缘落在同一条竖线上，严格对齐。 */
+/* 内容区：同样撑满宽度的六列网格 */
 .lead-grid{
-  max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px);
+  width:100%;max-width:1440px;margin:0 auto;padding:0;
   display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:start;
 }
 
-/* 「负责人简介」(细字体)：grid-column 2/4 → 从第2格开头起，占第2、3格 */
+/* 「负责人简介」(细字体)：grid-column 2/4 → 从第2格开头起，占第2、3格；左缘=第2条线 */
 .lead-intro{grid-column:2 / 4;padding-top:64px;margin:0}
 .lead-intro h2{margin:0;font-size:clamp(26px,4.2vw,36px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
 
-/* 姓氏图块：grid-column 2/6 → 左缘同在第2条线，向右占第2、3、4、5格 */
+/* 姓氏图块：grid-column 2/6 → 左缘同在第2条线，向右占第2、3、4、5格（第6格仍是留白） */
 .lead-photo{
   grid-column:2 / 6;margin-top:44px;
   aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
@@ -60,14 +64,17 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 }
 .lead-photo .surname{font-size:clamp(72px,14vw,140px);font-weight:600;color:#d2d2d7;line-height:1}
 
-/* 姓名：grid-column 2/7 → 左缘锁在第2条线，与「负责人简介」的「负」严格对齐 */
+/* 姓名：左缘锁在第2条线，与「负责人简介」的「负」严格对齐 */
 .lead-name{grid-column:2 / 7;margin:22px 0 2px;font-size:clamp(22px,3.2vw,26px);line-height:1.2;font-weight:600;color:var(--link)}
 /* 职责：左缘同样锁在第2条线 */
 .lead-role{grid-column:2 / 7;margin:0 0 72px;font-size:clamp(18px,2.6vw,22px);line-height:1.25;font-weight:400;color:var(--text)}
 .lead-role:last-of-type{margin-bottom:48px}
 
 @media (max-width:768px){
-  /* 手机端六格退化为单列全宽，避免文字拥挤 */
+  /* 手机端：六格退化为单列，左右补一点内边距避免贴边；左缘统一 */
+  .lead-head{padding:0 18px}
+  .lead-head h1{grid-column:1 / 7}
+  .lead-grid{padding:0 18px}
   .lead-intro{grid-column:1 / 7;padding-top:44px}
   .lead-photo{grid-column:1 / 7;margin-top:30px}
   .lead-name{grid-column:1 / 7}
@@ -110,12 +117,12 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 <!-- SECTION: leadership —— 仿 Apple 管理层页 -->
 <main>
 
-  <!-- 「创客社负责人」栏：高度=顶栏，字号小，垂直居中 -->
+  <!-- 「创客社负责人」栏：六列网格，标题从第2格起，高度=顶栏 -->
   <header class="lead-head">
     <h1>创客社负责人</h1>
   </header>
 
-  <!-- 竖切六格：简介 / 图块 / 姓名 / 职责 全为同一 grid 的直接子项，左缘锁在第2条线 -->
+  <!-- 撑满宽度的六列网格：第1、6格留空作留白；简介/图块/姓名/职责左缘锁在第2条线 -->
   <div class="lead-grid">
 
     <section class="lead-intro">
