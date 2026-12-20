@@ -31,31 +31,43 @@
 <style>
 /* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
 body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
-/* 内容统一收窄到 780px 并加大左右内边距，网页两侧留白更多 */
-.lead-head{max-width:780px;margin:0 auto;padding:24px clamp(28px,6vw,56px) 18px;border-bottom:1px solid #d2d2d7}
-.lead-head h1{margin:0;font-size:clamp(26px,4vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
-/* 「负责人简介」改为稍微靠左：左对齐 + 略大于正文的左内边距 */
-.lead-intro{max-width:780px;margin:0 auto;padding:72px clamp(36px,7vw,64px) 8px;text-align:left}
+
+/* 「创客社负责人」栏：字号调小 + 整栏高度 = 顶栏(48px) + 垂直居中 + 底部分隔线 */
+.lead-head{
+  max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px);
+  height:48px;display:flex;align-items:center;
+  border-bottom:1px solid #d2d2d7;
+}
+.lead-head h1{margin:0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em}
+
+/* 内容区：网页竖切六格。容器内等分 6 列，两侧留白更多 */
+.lead-grid{
+  max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px);
+  display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:start;
+}
+
+/* 「负责人简介」(细字体)：从第2格开头起，占第2、3格 */
+.lead-intro{grid-column:2 / 4;padding-top:64px}
 .lead-intro h2{margin:0;font-size:clamp(28px,4.4vw,38px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
-/* 成员：单列大图（姓氏图位）+ 蓝色姓名 + 黑色职责 */
-.lead-list{max-width:780px;margin:0 auto;padding:48px clamp(28px,6vw,56px) 24px}
-.lead-item{margin:0 0 88px}
-.lead-item:last-child{margin-bottom:0}
+
+/* 每位成员块：与「负责人简介」五个字左对齐(起点=第2格)，占第2、3、4、5格 */
+.lead-item{grid-column:2 / 6;margin-top:44px;margin-bottom:72px}
+.lead-item:last-child{margin-bottom:48px}
+/* 姓氏图块占满本块(即第2~5格) */
 .lead-photo{
   width:100%;aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-/* 姓氏图位——大字灰色，模拟人物头像位 */
-.lead-photo .surname{
-  font-size:clamp(80px,16vw,150px);font-weight:600;color:#d2d2d7;line-height:1;
-}
-/* 姓名：链接蓝，对应图片 "John Ternus" */
-.lead-name{margin:22px 0 2px;font-size:clamp(24px,3.4vw,28px);line-height:1.2;font-weight:600;color:var(--link)}
-/* 职责：黑色，对应图片 "CEO" */
-.lead-role{margin:0;font-size:clamp(20px,3vw,24px);line-height:1.25;font-weight:400;color:var(--text)}
-@media (max-width:734px){
-  .lead-intro{padding-top:52px}
-  .lead-item{margin-bottom:64px}
+.lead-photo .surname{font-size:clamp(72px,14vw,140px);font-weight:600;color:#d2d2d7;line-height:1}
+/* 姓名：链接蓝，左边缘与「负责人简介」对齐 */
+.lead-name{margin:22px 0 2px;font-size:clamp(22px,3.2vw,26px);line-height:1.2;font-weight:600;color:var(--link)}
+/* 职责：黑色，左边缘同样对齐 */
+.lead-role{margin:0;font-size:clamp(18px,2.6vw,22px);line-height:1.25;font-weight:400;color:var(--text)}
+
+@media (max-width:768px){
+  /* 手机端六格退化为单列全宽，避免文字拥挤 */
+  .lead-intro{grid-column:1 / 7;padding-top:44px}
+  .lead-item{grid-column:1 / 7;margin-top:32px;margin-bottom:56px}
 }
 </style>
 </head>
@@ -64,10 +76,10 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 <div id="preloader" role="status" aria-label="页面加载中"><div class="preloader-ring"></div></div>
 <div id="placeholderToast" role="status" aria-live="polite">敬请期待</div>
 
-<!-- SECTION: localnav —— 菜单内容与首页完全一致；顶栏统一首页黑色（不加 over-light）-->
+<!-- SECTION: localnav —— 菜单内容与首页完全一致；顶栏统一首页黑色 -->
 <nav class="localnav" id="localnav">
   <div class="localnav-inner">
-    <a href="members.html" class="localnav-title" id="homeRefresh" title="回到顶部">首岩创客社</a>
+    <a href="members.html" class="localnav-title" id="homeRefresh" title="回到顶部 / 回到首页">首岩创客社</a>
     <div class="localnav-right">
       <div class="localnav-links">
         <a href="index.html#home">概览</a>
@@ -94,18 +106,17 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 <!-- SECTION: leadership —— 仿 Apple 管理层页 -->
 <main>
 
-  <!-- 页头：左对齐大标题 -->
+  <!-- 「创客社负责人」栏：高度=顶栏，字号小，垂直居中 -->
   <header class="lead-head">
     <h1>创客社负责人</h1>
   </header>
 
-  <!-- 「负责人简介」（细字体，稍微靠左）-->
-  <section class="lead-intro reveal">
-    <h2>负责人简介</h2>
-  </section>
+  <!-- 竖切六格的内容网格：简介 + 成员 -->
+  <div class="lead-grid">
 
-  <!-- 成员：单列大图 + 姓名 + 职责 -->
-  <section class="lead-list">
+    <section class="lead-intro reveal">
+      <h2>负责人简介</h2>
+    </section>
 
     <article class="lead-item reveal">
       <div class="lead-photo"><span class="surname">林</span></div>
@@ -131,7 +142,7 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
       <p class="lead-role">副社长</p>
     </article>
 
-  </section>
+  </div>
 </main>
 
 <!-- SECTION: footer -->
@@ -187,14 +198,17 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 <!-- SECTION: script -->
 <script src="js/script.js"></script>
 <script>
-/* 顶栏 logo「首岩创客社」点击 = 刷新并回到顶部（仅本页内联，不改主 script）*/
+/* logo「首岩创客社」点击：不在顶部→平滑回顶；已在顶部→回到首页 index.html（仅本页内联）*/
 (function(){
   var home = document.getElementById('homeRefresh');
   if (home) {
     home.addEventListener('click', function(e){
       e.preventDefault();
-      window.scrollTo(0, 0);
-      location.reload();
+      if (window.pageYOffset > 5) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.location.href = 'index.html';
+      }
     });
   }
 })();
