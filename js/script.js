@@ -289,3 +289,23 @@
     });
   });
 })();
+
+
+/* ============================================================
+   SECTION: members-logo（负责人页 logo 点击）—— 已并入共用脚本
+   独立 IIFE，仅在存在 #homeRefresh 的成员页生效，首页无该元素不受影响
+   ============================================================ */
+/* logo「首岩创客社」点击：不在顶部→平滑回顶；已在顶部→回到首页 index.html */
+(function(){
+  var home = document.getElementById('homeRefresh');
+  if (home) {
+    home.addEventListener('click', function(e){
+      e.preventDefault();
+      if (window.pageYOffset > 5) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  }
+})();
