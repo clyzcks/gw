@@ -94,7 +94,8 @@ ul{list-style:none}
 }
 .mobile-nav-overlay.active{opacity:1;visibility:visible}
 .mobile-nav{
-  position:fixed;top:48px;left:0;right:0;bottom:auto;height:auto;max-height:calc(100svh - 48px);
+  position:fixed;top:48px;left:0;right:0;bottom:auto;height:auto;max-height:calc(100vh - 48px);
+  max-height:calc(100svh - 48px);
   background:#2c2c2e;
   z-index:9998;
   padding:16px 28px 32px;
@@ -130,6 +131,7 @@ ul{list-style:none}
 /* SECTION: hero */
 .hero{
   position:relative;
+  min-height:100vh;
   min-height:100svh;
   padding:96px 24px 84px;
   background:#000;
@@ -184,6 +186,7 @@ ul{list-style:none}
 .anim-toggle.paused .icon-play{display:block}
 /* SECTION: statement */
 .statement{
+  min-height:100vh;
   min-height:100svh;
   padding:96px 24px;
   background:linear-gradient(135deg,#ff9d2f 0%,#ff5f6d 55%,#e6007a 100%);
@@ -196,7 +199,7 @@ ul{list-style:none}
 }
 /* SECTION: life */
 .life{
-  position:relative;min-height:100svh;overflow:hidden;
+  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
   background:#1d1d2f;display:flex;
 }
 .life-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -296,7 +299,7 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
 .equip-scroller::-webkit-scrollbar{display:none}
 .equip-card{
   flex:0 0 var(--cw);min-width:0;
-  aspect-ratio:1/1.117;min-height:340px;
+  aspect-ratio:1/1.117;
   scroll-snap-align:center;
   background:#1c1c1e;border-radius:18px;
   padding:46px 31px 30px;
@@ -373,7 +376,8 @@ a.news-card:hover{transform:scale(1.012);box-shadow:var(--shadow-hover)}
   .footer-col button{pointer-events:none}
 }
 /* SECTION: preloader —— 关键图片加载完成前保持全屏黑屏 */
-#preloader{position:fixed;inset:0;background:#000;z-index:100000;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+/* 基础样式与声明式兜底动画(7s)合并于此; JS 正常时提前移除黑幕, reduced-motion 另有 display:none 覆盖 */
+#preloader{position:fixed;inset:0;background:#000;z-index:100000;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;animation:preloaderAutoHide .5s ease 7s forwards}
 #preloader.hidden{opacity:0;pointer-events:none}
 .preloader-ring{width:34px;height:34px;border:3px solid rgba(245,245,247,.18);border-top-color:#f5f5f7;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -413,63 +417,44 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
   .badge-stage,.reveal{opacity:1 !important;transform:none !important;animation-play-state:running !important}
   #preloader{display:none !important}
 }
-/* SECTION: failsafe —— 黑屏加载层兜底：万一脚本未运行（本地直接双击打开/资源缺失），
-   全屏黑幕也会在 3s 后自动淡出禁用点击，避免页面永久停在黑屏。正常联网时脚本会提前移除它，不影响效果。 */
+/* SECTION: failsafe —— 黑幕声明式兜底(JS 失效时最后保险): 动画声明已并入上方 #preloader 基础块, 此处仅留关键帧 */
 @keyframes preloaderAutoHide{to{opacity:0;visibility:hidden;pointer-events:none}}
-#preloader{animation:preloaderAutoHide .5s ease 3s forwards}
-
 
 /* ============================================================
-   SECTION: members（负责人页专属）—— 已并入共用样式
-   作用域限定在 body.leadership / .lead-* 类，仅成员页生效，不影响首页
+   SECTION: members（负责人页专属，仿 Apple 管理层页）
+   作用域限定 body.leadership / .lead-*，仅成员页生效，不影响首页。
+   留白：六列网格 col1=17.5% / col6=20%，内容锁 col2–col5。
+   ※ 全端（含移动端）统一保持大留白，不做收窄适配。
+   颜色沿用 :root 变量，与全站一致。
    ============================================================ */
-/* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
 body.leadership{margin:0;background:var(--bg);color:var(--text);padding-top:48px}
 
-/* 两侧留白：不再用 max-width 居中限宽（会被内部元素撑破、大屏顶满）。
-   改用强制左右内边距 padding:0 17%，参照 Apple 管理层页约 17% 的两侧空白。
-   六列网格在内缩后的区域内等分，内部元素再宽也撑不破两侧留白。 */
+/* 顶部标题栏：六列网格，标题锁在第2条线，底部细分隔线 */
+.lead-head{display:grid;grid-template-columns:17.5% repeat(4,1fr) 20%;align-items:center;min-height:52px;border-bottom:1px solid #d2d2d7}
+.lead-head h1{grid-column:2 / 6;margin:0;font-size:clamp(1.35rem,3vw,2.2rem);font-weight:600;letter-spacing:-.01em}
 
-/* 「创客社负责人」栏：六列网格，标题从第2格起 → 与下方「负责人简介」左缘严格对齐；
-   整栏高度 = 顶栏(48px)，垂直居中，底部分隔线；padding:0 17% 与下方内容左缘对齐 */
-.lead-head{
-  width:100%;padding:0 17%;
-  height:48px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:center;
-  border-bottom:1px solid #d2d2d7;
-}
-.lead-head h1{grid-column:2 / 7;margin:0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em}
+/* 六列网格：内容统一锁 col2–col5，每个成员(图/姓名/职责)各占一行；全端同比例 */
+.lead-grid{display:grid;grid-template-columns:17.5% repeat(4,1fr) 20%}
+.lead-grid > *{grid-column:2 / 6}
 
-/* 内容区：同样 padding:0 17%，六列网格 */
-.lead-grid{
-  width:100%;padding:0 17%;
-  display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:start;
-}
+/* 负责人简介标题：居中于内容区，上下大留白（≈距分隔线190px量级） */
+.lead-intro{text-align:center;padding-top:clamp(6rem,14vw,12rem);padding-bottom:clamp(4rem,9vw,7.5rem)}
+.lead-intro h2{margin:0;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:600;color:var(--text)}
 
-/* 「负责人简介」：grid-column 2/4 → 从第2格开头起，占第2、3格；左缘=第2条线 */
-.lead-intro{grid-column:2 / 4;padding-top:64px;margin:0}
-.lead-intro h2{margin:0;font-size:clamp(26px,4.2vw,36px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
+/* 头像图块：3:2，浅灰渐变，圆角 */
+.lead-photo{aspect-ratio:3 / 2;width:100%;border-radius:16px;background:linear-gradient(180deg,var(--bg-alt),#e8e8ed);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lead-photo img{width:100%;height:100%;object-fit:cover}
+.lead-photo .surname{font-size:clamp(3rem,7vw,5rem);font-weight:700;color:var(--text-3);opacity:.55}
 
-/* 姓氏图块：grid-column 2/6 → 左缘同在第2条线，向右占第2、3、4、5格 */
-.lead-photo{
-  grid-column:2 / 6;margin-top:44px;
-  aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-}
-.lead-photo .surname{font-size:clamp(72px,14vw,140px);font-weight:600;color:#d2d2d7;line-height:1}
+/* 姓名：Apple 蓝，距头像约 30px */
+.lead-name{margin:30px 0 0;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:600;color:var(--link)}
+/* 职责：深灰，距姓名约 15px，下方大留白拉开成员之间的间隔 */
+.lead-role{margin:15px 0 clamp(4rem,10vw,8rem);font-size:clamp(1rem,1.8vw,1.2rem);color:var(--text)}
 
-/* 姓名：左缘锁在第2条线，与「负责人简介」的「负」严格对齐 */
-.lead-name{grid-column:2 / 7;margin:22px 0 2px;font-size:clamp(22px,3.2vw,26px);line-height:1.2;font-weight:600;color:var(--link)}
-/* 职责：左缘同样锁在第2条线 */
-.lead-role{grid-column:2 / 7;margin:0 0 72px;font-size:clamp(18px,2.6vw,22px);line-height:1.25;font-weight:400;color:var(--text)}
-.lead-role:last-of-type{margin-bottom:48px}
-
-@media (max-width:768px){
-  /* 手机端：六格退化为单列，左右降为 20px 内边距避免贴边；左缘统一 */
-  .lead-head{padding:0 20px}
-  .lead-head h1{grid-column:1 / 7}
-  .lead-grid{padding:0 20px}
-  .lead-intro{grid-column:1 / 7;padding-top:44px}
-  .lead-photo{grid-column:1 / 7;margin-top:30px}
-  .lead-name{grid-column:1 / 7}
-  .lead-role{grid-column:1 / 7;margin-bottom:56px}
+/* 移动端：左右仍保持 17.5% / 20% 大留白（不收窄），仅按窄屏收紧字号防换行难看 */
+@media (max-width:835px){
+  .lead-head h1{font-size:clamp(1.3rem,5.5vw,1.8rem)}
+  .lead-intro h2{font-size:clamp(1.3rem,5.5vw,2rem)}
+  .lead-name{font-size:clamp(1.05rem,4.6vw,1.4rem)}
+  .lead-role{font-size:clamp(.92rem,3.8vw,1.1rem)}
 }
