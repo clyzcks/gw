@@ -417,3 +417,59 @@ body:not(.ready) .hero .btn-white{animation-play-state:paused}
    全屏黑幕也会在 3s 后自动淡出禁用点击，避免页面永久停在黑屏。正常联网时脚本会提前移除它，不影响效果。 */
 @keyframes preloaderAutoHide{to{opacity:0;visibility:hidden;pointer-events:none}}
 #preloader{animation:preloaderAutoHide .5s ease 3s forwards}
+
+
+/* ============================================================
+   SECTION: members（负责人页专属）—— 已并入共用样式
+   作用域限定在 body.leadership / .lead-* 类，仅成员页生效，不影响首页
+   ============================================================ */
+/* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
+body.leadership{margin:0;background:var(--bg);color:var(--text);padding-top:48px}
+
+/* 两侧留白：不再用 max-width 居中限宽（会被内部元素撑破、大屏顶满）。
+   改用强制左右内边距 padding:0 17%，参照 Apple 管理层页约 17% 的两侧空白。
+   六列网格在内缩后的区域内等分，内部元素再宽也撑不破两侧留白。 */
+
+/* 「创客社负责人」栏：六列网格，标题从第2格起 → 与下方「负责人简介」左缘严格对齐；
+   整栏高度 = 顶栏(48px)，垂直居中，底部分隔线；padding:0 17% 与下方内容左缘对齐 */
+.lead-head{
+  width:100%;padding:0 17%;
+  height:48px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:center;
+  border-bottom:1px solid #d2d2d7;
+}
+.lead-head h1{grid-column:2 / 7;margin:0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em}
+
+/* 内容区：同样 padding:0 17%，六列网格 */
+.lead-grid{
+  width:100%;padding:0 17%;
+  display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:start;
+}
+
+/* 「负责人简介」：grid-column 2/4 → 从第2格开头起，占第2、3格；左缘=第2条线 */
+.lead-intro{grid-column:2 / 4;padding-top:64px;margin:0}
+.lead-intro h2{margin:0;font-size:clamp(26px,4.2vw,36px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
+
+/* 姓氏图块：grid-column 2/6 → 左缘同在第2条线，向右占第2、3、4、5格 */
+.lead-photo{
+  grid-column:2 / 6;margin-top:44px;
+  aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.lead-photo .surname{font-size:clamp(72px,14vw,140px);font-weight:600;color:#d2d2d7;line-height:1}
+
+/* 姓名：左缘锁在第2条线，与「负责人简介」的「负」严格对齐 */
+.lead-name{grid-column:2 / 7;margin:22px 0 2px;font-size:clamp(22px,3.2vw,26px);line-height:1.2;font-weight:600;color:var(--link)}
+/* 职责：左缘同样锁在第2条线 */
+.lead-role{grid-column:2 / 7;margin:0 0 72px;font-size:clamp(18px,2.6vw,22px);line-height:1.25;font-weight:400;color:var(--text)}
+.lead-role:last-of-type{margin-bottom:48px}
+
+@media (max-width:768px){
+  /* 手机端：六格退化为单列，左右降为 20px 内边距避免贴边；左缘统一 */
+  .lead-head{padding:0 20px}
+  .lead-head h1{grid-column:1 / 7}
+  .lead-grid{padding:0 20px}
+  .lead-intro{grid-column:1 / 7;padding-top:44px}
+  .lead-photo{grid-column:1 / 7;margin-top:30px}
+  .lead-name{grid-column:1 / 7}
+  .lead-role{grid-column:1 / 7;margin-bottom:56px}
+}
