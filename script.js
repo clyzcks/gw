@@ -1,0 +1,291 @@
+(function(){
+  /* SECTION: constants —— 社团成立年份（创办年数 = 当前年份 − 该值，随年份自动增长） */
+  var FOUNDING_YEAR = 2018;
+
+  /* SECTION: images */
+  document.querySelectorAll('img[data-image]').forEach(function(img){
+    img.addEventListener('error', function(){
+      var ph = img.closest('.ph');
+      if (ph) { ph.classList.add('img-failed'); }
+      img.style.display = 'none';
+    });
+    var isBadge = img.classList.contains('badge-school') || img.classList.contains('badge-club') || img.classList.contains('badge-fed');
+    if (!img.hasAttribute('loading') && !isBadge) { img.loading = 'lazy'; }
+    if (!img.hasAttribute('decoding')) { img.decoding = 'async'; }
+    img.src = img.dataset.image;
+  });
+ 
+  /* SECTION: badge-animation */
+  var stage = document.getElementById('badgeStage');
+  if (stage) {
+  var club = stage.querySelector('.badge-club');
+  var school = stage.querySelector('.badge-school');
+  var fed = stage.querySelector('.badge-fed');
+  var xEl = stage.querySelector('.collab-x');
+  var animToggle = document.getElementById('animToggle');
+  var running = new Set();
+  var paused = false;
+  function T(x){ return 'translateX(' + x + 'px)'; }
+  function track(a){
+    running.add(a);
+    if (paused) { a.pause(); }
+    return a;
+  }
+  function anim(el, frames, dur){
+    var a = el.animate(frames, {duration:dur, easing:'cubic-bezier(0.4,0,0.2,1)', fill:'forwards'});
+    track(a);
+    return a.finished.then(function(){
+      var last = frames[frames.length - 1];
+      if (last.transform !== undefined) { el.style.transform = last.transform; }
+      if (last.opacity !== undefined) { el.style.opacity = last.opacity; }
+      running.delete(a);
+      a.cancel();
+    }, function(){});
+  }
+  function hold(ms){
+    var a = stage.animate([{filter:'none'},{filter:'none'}], {duration:ms, fill:'forwards'});
+    track(a);
+    return a.finished.then(function(){
+      running.delete(a);
+      a.cancel();
+    }, function(){});
+  }
+  function dist(){ return stage.clientWidth / 2 - club.offsetWidth / 2; }
+  async function cycle(){
+    var D = dist();
+    await hold(1000); /* 校徽开场 */
+    /* 动画1：校徽淡变为社联标识，社徽在完全被遮挡的底层出现 */
+    club.style.zIndex = 1; school.style.zIndex = 2; fed.style.zIndex = 3;
+    club.style.opacity = 1;
+    await anim(fed, [{opacity:0},{opacity:1}], 600);
+    school.style.opacity = 0;
+    await hold(400);
+    /* 动画2：社联标识左移、社徽右移，同时进行，× 淡入 */
+    await Promise.all([
+      anim(fed, [{transform:T(0)},{transform:T(-D)}], 800),
+      anim(club, [{transform:T(0)},{transform:T(D)}], 800),
+      anim(xEl, [{opacity:0},{opacity:1}], 500)
+    ]);
+    await hold(600);
+    /* 动画3：左侧社联标识淡变为校徽 → 校徽 × 社徽 合影 */
+    school.style.zIndex = 5;
+    school.style.transform = T(-D);
+    await anim(school, [{opacity:0},{opacity:1}], 600);
+    fed.style.opacity = 0;
+    await hold(800);
+    /* 动画4：两枚标识平移合拢，校徽在前完全遮住社徽，× 淡出 */
+    school.style.zIndex = 4; club.style.zIndex = 2;
+    await Promise.all([
+      anim(school, [{transform:T(-D)},{transform:T(0)}], 800),
+      anim(club, [{transform:T(D)},{transform:T(0)}], 800),
+      anim(xEl, [{opacity:1},{opacity:0}], 500)
+    ]);
+    club.style.opacity = 0;
+    /* 合拢后校徽居中即为开场状态，直接进入下一周期 */
+    club.style.transform = T(0);
+    fed.style.transform = T(0);
+  }
+  async function loop(){
+    await hold(1600); /* 等待入场动画结束 */
+    while (true) { await cycle(); }
+  }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { animToggle.style.display = 'none'; }
+
+  /* SECTION: preload —— 首屏徽标图片(社徽/校徽/社联)加载完成后才解除黑屏、播放动画 */
+  var preloader = document.getElementById('preloader');
+  var readyDone = false;
+  function markReady(){
+    if (readyDone) { return; }
+    readyDone = true;
+    document.body.classList.add('ready');
+    if (preloader) {
+      preloader.classList.add('hidden');
+      setTimeout(function(){ if (preloader && preloader.parentNode) { preloader.parentNode.removeChild(preloader); } }, 700);
+    }
+    if (!reduced) { loop(); }
+  }
+  function imgReady(img){
+    return new Promise(function(res){
+      if (img.complete) { return res(); }
+      img.addEventListener('load', function(){ res(); }, {once:true});
+      img.addEventListener('error', function(){ res(); }, {once:true});
+    });
+  }
+  Promise.all([imgReady(club), imgReady(school), imgReady(fed)]).then(markReady);
+  setTimeout(markReady, 6000); /* 兜底：网络异常时也不会永久黑屏 */
+  animToggle.addEventListener('click', function(){
+    paused = !paused;
+    running.forEach(function(a){ paused ? a.pause() : a.play(); });
+    animToggle.classList.toggle('paused', paused);
+    animToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    animToggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+  });
+ 
+  } else {
+    var _p = document.getElementById('preloader');
+    if (_p) { document.body.classList.add('ready'); _p.classList.add('hidden'); setTimeout(function(){ if (_p.parentNode) { _p.parentNode.removeChild(_p); } }, 700); }
+  }
+
+  /* SECTION: localnav-scroll */
+  var nav = document.getElementById('localnav');
+  var hero = document.getElementById('home');
+  if (nav && hero) {
+  function navState(){
+    if (window.scrollY > hero.offsetHeight - 60) { nav.classList.add('over-light'); }
+    else { nav.classList.remove('over-light'); }
+  }
+  window.addEventListener('scroll', navState, {passive:true});
+  navState();
+ 
+  }
+
+  /* SECTION: mobile-drawer */
+  var toggle = document.getElementById('navToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  var overlay = document.getElementById('mobileNavOverlay');
+  if (toggle && mobileNav && overlay && nav) {
+  function closeMobileMenu(){
+    nav.classList.remove('open');
+    mobileNav.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded','false');
+  }
+  toggle.addEventListener('click', function(){
+    var open = !mobileNav.classList.contains('active');
+    if (open) {
+      nav.classList.add('open');
+      mobileNav.classList.add('active');
+      overlay.classList.add('active');
+      document.body.classList.add('nav-open');
+      toggle.setAttribute('aria-expanded','true');
+    } else {
+      closeMobileMenu();
+    }
+  });
+  overlay.addEventListener('click', closeMobileMenu);
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMobileMenu);
+  });
+ 
+  }
+
+  /* SECTION: placeholder-links —— 占位链接：点击底部弹出"敬请期待"小胶囊 */
+  var phToast = document.getElementById('placeholderToast');
+  var phToastTimer = null;
+  function showPlaceholderToast(msg){
+    if (!phToast) { return; }
+    phToast.textContent = msg || '敬请期待';
+    phToast.classList.add('show');
+    if (phToastTimer) { clearTimeout(phToastTimer); }
+    phToastTimer = setTimeout(function(){ phToast.classList.remove('show'); }, 1800);
+  }
+  document.querySelectorAll('a[href="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      showPlaceholderToast(this.getAttribute('data-placeholder'));
+    });
+  });
+
+  /* SECTION: smooth-scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+    anchor.addEventListener('click', function(e){
+      var href = this.getAttribute('href');
+      if (href === '#') { e.preventDefault(); return; }
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+ 
+  /* SECTION: reveal */
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
+ 
+  /* SECTION: dynamic-founding-years —— 创办年数随年份自动增加 */
+  (function(){
+    var y = new Date().getFullYear() - FOUNDING_YEAR;
+    document.querySelectorAll('.stat-num[data-dynamic="years"]').forEach(function(el){
+      el.setAttribute('data-target', y);
+      el.textContent = y;
+    });
+  })();
+
+  /* SECTION: stats */
+  var statObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var isYears = el.getAttribute('data-dynamic') === 'years';
+        var target;
+        if (isYears) { target = new Date().getFullYear() - FOUNDING_YEAR; }
+        else { target = parseInt(el.getAttribute('data-target'), 10); }
+        el.textContent = '0';
+        var current = 0;
+        var increment = target / 60;
+        var timer = setInterval(function(){
+          current += increment;
+          if (current >= target) {
+            el.textContent = isYears ? String(target) : (target + '+');
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current);
+          }
+        }, 25);
+        statObserver.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.stat-num').forEach(function(el){ statObserver.observe(el); });
+ 
+  /* SECTION: equip-carousel */
+  var scroller = document.getElementById('equipScroller');
+  var prevBtn = document.getElementById('equipPrev');
+  var nextBtn = document.getElementById('equipNext');
+  if (scroller && prevBtn && nextBtn) {
+    function equipStep(){
+    var card = scroller.querySelector('.equip-card');
+    return card.offsetWidth + 18;
+  }
+  function updateEquipNav(){
+    prevBtn.disabled = scroller.scrollLeft <= 2;
+    nextBtn.disabled = scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 2;
+  }
+  prevBtn.addEventListener('click', function(){
+    scroller.scrollBy({left:-equipStep(), behavior:'smooth'});
+  });
+  nextBtn.addEventListener('click', function(){
+    scroller.scrollBy({left:equipStep(), behavior:'smooth'});
+  });
+  scroller.addEventListener('scroll', updateEquipNav, {passive:true});
+  window.addEventListener('resize', updateEquipNav);
+  updateEquipNav();
+
+  }
+
+  /* SECTION: copyright-year —— 页脚年份随系统年份自动更新 */
+  var cy = document.getElementById('copyright-year');
+  if (cy) { cy.textContent = new Date().getFullYear(); }
+
+  /* SECTION: footer-accordion */
+  document.querySelectorAll('.footer-col button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (window.innerWidth > 834) { return; }
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.footer-col button').forEach(function(b){
+        b.setAttribute('aria-expanded','false');
+      });
+      if (!expanded) { this.setAttribute('aria-expanded','true'); }
+    });
+  });
+})();
