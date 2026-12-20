@@ -8,7 +8,7 @@
 <meta name="keywords" content="长乐一中,首岩创客社,创客社负责人,社长,核心团队">
 <meta name="author" content="长乐一中首岩创客社">
 <meta name="theme-color" content="#000000">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; upgrade-insecure-requests">
 <link rel="canonical" href="https://clyzcks.github.io/gw/members.html">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -34,40 +34,44 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 
 /* 「创客社负责人」栏：字号调小 + 整栏高度 = 顶栏(48px) + 垂直居中 + 底部分隔线 */
 .lead-head{
-  max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px);
+  max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px);
   height:48px;display:flex;align-items:center;
   border-bottom:1px solid #d2d2d7;
 }
 .lead-head h1{margin:0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em}
 
-/* 内容区：网页竖切六格。容器内等分 6 列，两侧留白更多 */
+/* 内容区：网页竖切六格。一个 grid 等分 6 列。
+   关键点：简介 / 姓氏图块 / 姓名 / 职责 都作为同一个 grid 的直接子项，
+   列起点统一 = 第 2 条网格线 → 四者左边缘落在同一条竖线上，严格对齐。 */
 .lead-grid{
-  max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px);
+  max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px);
   display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:start;
 }
 
-/* 「负责人简介」(细字体)：从第2格开头起，占第2、3格 */
-.lead-intro{grid-column:2 / 4;padding-top:64px}
-.lead-intro h2{margin:0;font-size:clamp(28px,4.4vw,38px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
+/* 「负责人简介」(细字体)：grid-column 2/4 → 从第2格开头起，占第2、3格 */
+.lead-intro{grid-column:2 / 4;padding-top:64px;margin:0}
+.lead-intro h2{margin:0;font-size:clamp(26px,4.2vw,36px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
 
-/* 每位成员块：与「负责人简介」五个字左对齐(起点=第2格)，占第2、3、4、5格 */
-.lead-item{grid-column:2 / 6;margin-top:44px;margin-bottom:72px}
-.lead-item:last-child{margin-bottom:48px}
-/* 姓氏图块占满本块(即第2~5格) */
+/* 姓氏图块：grid-column 2/6 → 左缘同在第2条线，向右占第2、3、4、5格 */
 .lead-photo{
-  width:100%;aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
+  grid-column:2 / 6;margin-top:44px;
+  aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .lead-photo .surname{font-size:clamp(72px,14vw,140px);font-weight:600;color:#d2d2d7;line-height:1}
-/* 姓名：链接蓝，左边缘与「负责人简介」对齐 */
-.lead-name{margin:22px 0 2px;font-size:clamp(22px,3.2vw,26px);line-height:1.2;font-weight:600;color:var(--link)}
-/* 职责：黑色，左边缘同样对齐 */
-.lead-role{margin:0;font-size:clamp(18px,2.6vw,22px);line-height:1.25;font-weight:400;color:var(--text)}
+
+/* 姓名：grid-column 2/7 → 左缘锁在第2条线，与「负责人简介」的「负」严格对齐 */
+.lead-name{grid-column:2 / 7;margin:22px 0 2px;font-size:clamp(22px,3.2vw,26px);line-height:1.2;font-weight:600;color:var(--link)}
+/* 职责：左缘同样锁在第2条线 */
+.lead-role{grid-column:2 / 7;margin:0 0 72px;font-size:clamp(18px,2.6vw,22px);line-height:1.25;font-weight:400;color:var(--text)}
+.lead-role:last-of-type{margin-bottom:48px}
 
 @media (max-width:768px){
   /* 手机端六格退化为单列全宽，避免文字拥挤 */
   .lead-intro{grid-column:1 / 7;padding-top:44px}
-  .lead-item{grid-column:1 / 7;margin-top:32px;margin-bottom:56px}
+  .lead-photo{grid-column:1 / 7;margin-top:30px}
+  .lead-name{grid-column:1 / 7}
+  .lead-role{grid-column:1 / 7;margin-bottom:56px}
 }
 </style>
 </head>
@@ -111,36 +115,28 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
     <h1>创客社负责人</h1>
   </header>
 
-  <!-- 竖切六格的内容网格：简介 + 成员 -->
+  <!-- 竖切六格：简介 / 图块 / 姓名 / 职责 全为同一 grid 的直接子项，左缘锁在第2条线 -->
   <div class="lead-grid">
 
-    <section class="lead-intro reveal">
+    <section class="lead-intro">
       <h2>负责人简介</h2>
     </section>
 
-    <article class="lead-item reveal">
-      <div class="lead-photo"><span class="surname">林</span></div>
-      <h3 class="lead-name">林同学</h3>
-      <p class="lead-role">社长</p>
-    </article>
+    <div class="lead-photo reveal"><span class="surname">林</span></div>
+    <h3 class="lead-name">林同学</h3>
+    <p class="lead-role">社长</p>
 
-    <article class="lead-item reveal">
-      <div class="lead-photo"><span class="surname">刘</span></div>
-      <h3 class="lead-name">刘同学</h3>
-      <p class="lead-role">副社长</p>
-    </article>
+    <div class="lead-photo reveal"><span class="surname">刘</span></div>
+    <h3 class="lead-name">刘同学</h3>
+    <p class="lead-role">副社长</p>
 
-    <article class="lead-item reveal">
-      <div class="lead-photo"><span class="surname">陈</span></div>
-      <h3 class="lead-name">陈同学</h3>
-      <p class="lead-role">副社长</p>
-    </article>
+    <div class="lead-photo reveal"><span class="surname">陈</span></div>
+    <h3 class="lead-name">陈同学</h3>
+    <p class="lead-role">副社长</p>
 
-    <article class="lead-item reveal">
-      <div class="lead-photo"><span class="surname">王</span></div>
-      <h3 class="lead-name">王同学</h3>
-      <p class="lead-role">副社长</p>
-    </article>
+    <div class="lead-photo reveal"><span class="surname">王</span></div>
+    <h3 class="lead-name">王同学</h3>
+    <p class="lead-role">副社长</p>
 
   </div>
 </main>
