@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
 /* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
-body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
+body.leadership{margin:0;background:var(--bg);color:var(--text);padding-top:48px}
 
 /* 整页内容统一采用「撑满视口宽度的六列网格」：
    - 六列 = repeat(6,1fr) 铺满整行；超宽屏到 1440px 封顶居中，常规笔记本/显示器即撑满。
@@ -40,7 +40,7 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 /* 「创客社负责人」栏：也是六列网格，标题从第2格起 → 与下方「负责人简介」左缘严格对齐；
    整栏高度 = 顶栏(48px)，垂直居中，底部分隔线 */
 .lead-head{
-  width:100%;max-width:1440px;margin:0 auto;padding:0;
+  width:100%;max-width:1080px;margin:0 auto;padding:0 20px;
   height:48px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:center;
   border-bottom:1px solid #d2d2d7;
 }
@@ -48,7 +48,7 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 
 /* 内容区：同样撑满宽度的六列网格 */
 .lead-grid{
-  width:100%;max-width:1440px;margin:0 auto;padding:0;
+  width:100%;max-width:1080px;margin:0 auto;padding:0 20px;
   display:grid;grid-template-columns:repeat(6,1fr);column-gap:0;align-items:start;
 }
 
