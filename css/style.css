@@ -125,7 +125,8 @@ ul{list-style:none}
 .mobile-nav.active a:nth-child(6){transition-delay:.4s}
 .mobile-nav a:hover{color:#2997ff;padding-left:8px}
 .mobile-nav a:last-of-type{border-bottom:none}
-.localnav.open{background:#000}
+/* 打开汉堡菜单时，顶栏缓缓变为抽屉色 #2c2c2e；关闭后缓缓回到原色 */
+.localnav.open{background:#2c2c2e}
 /* SECTION: hero */
 .hero{
   position:relative;
