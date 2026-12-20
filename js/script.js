@@ -17,6 +17,7 @@
  
   /* SECTION: badge-animation */
   var stage = document.getElementById('badgeStage');
+  if (stage) {
   var club = stage.querySelector('.badge-club');
   var school = stage.querySelector('.badge-school');
   var fed = stage.querySelector('.badge-fed');
@@ -121,9 +122,15 @@
     animToggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
   });
  
+  } else {
+    var _p = document.getElementById('preloader');
+    if (_p) { document.body.classList.add('ready'); _p.classList.add('hidden'); setTimeout(function(){ if (_p.parentNode) { _p.parentNode.removeChild(_p); } }, 700); }
+  }
+
   /* SECTION: localnav-scroll */
   var nav = document.getElementById('localnav');
   var hero = document.getElementById('home');
+  if (nav && hero) {
   function navState(){
     if (window.scrollY > hero.offsetHeight - 60) { nav.classList.add('over-light'); }
     else { nav.classList.remove('over-light'); }
@@ -131,10 +138,13 @@
   window.addEventListener('scroll', navState, {passive:true});
   navState();
  
+  }
+
   /* SECTION: mobile-drawer */
   var toggle = document.getElementById('navToggle');
   var mobileNav = document.getElementById('mobileNav');
   var overlay = document.getElementById('mobileNavOverlay');
+  if (toggle && mobileNav && overlay && nav) {
   function closeMobileMenu(){
     nav.classList.remove('open');
     mobileNav.classList.remove('active');
@@ -159,6 +169,8 @@
     a.addEventListener('click', closeMobileMenu);
   });
  
+  }
+
   /* SECTION: placeholder-links —— 占位链接：点击底部弹出"敬请期待"小胶囊 */
   var phToast = document.getElementById('placeholderToast');
   var phToastTimer = null;
@@ -240,7 +252,8 @@
   var scroller = document.getElementById('equipScroller');
   var prevBtn = document.getElementById('equipPrev');
   var nextBtn = document.getElementById('equipNext');
-  function equipStep(){
+  if (scroller && prevBtn && nextBtn) {
+    function equipStep(){
     var card = scroller.querySelector('.equip-card');
     return card.offsetWidth + 18;
   }
@@ -257,6 +270,8 @@
   scroller.addEventListener('scroll', updateEquipNav, {passive:true});
   window.addEventListener('resize', updateEquipNav);
   updateEquipNav();
+
+  }
 
   /* SECTION: copyright-year —— 页脚年份随系统年份自动更新 */
   var cy = document.getElementById('copyright-year');
