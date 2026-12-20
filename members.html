@@ -31,14 +31,14 @@
 <style>
 /* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
 body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
-/* 页头：左对齐大标题 + 细分隔线（对应图片 "Apple 管理层"）*/
-.lead-head{max-width:980px;margin:0 auto;padding:22px 22px 18px;border-bottom:1px solid #d2d2d7}
+/* 内容统一收窄到 780px 并加大左右内边距，网页两侧留白更多 */
+.lead-head{max-width:780px;margin:0 auto;padding:24px clamp(28px,6vw,56px) 18px;border-bottom:1px solid #d2d2d7}
 .lead-head h1{margin:0;font-size:clamp(26px,4vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
-/* 居中"负责人简介"——细字体（对应图片 "管理层简介"）*/
-.lead-intro{max-width:980px;margin:0 auto;padding:72px 22px 8px;text-align:center}
-.lead-intro h2{margin:0;font-size:clamp(30px,4.6vw,40px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
+/* 「负责人简介」改为稍微靠左：左对齐 + 略大于正文的左内边距 */
+.lead-intro{max-width:780px;margin:0 auto;padding:72px clamp(36px,7vw,64px) 8px;text-align:left}
+.lead-intro h2{margin:0;font-size:clamp(28px,4.4vw,38px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
 /* 成员：单列大图（姓氏图位）+ 蓝色姓名 + 黑色职责 */
-.lead-list{max-width:980px;margin:0 auto;padding:56px 22px 24px}
+.lead-list{max-width:780px;margin:0 auto;padding:48px clamp(28px,6vw,56px) 24px}
 .lead-item{margin:0 0 88px}
 .lead-item:last-child{margin-bottom:0}
 .lead-photo{
@@ -47,7 +47,7 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 }
 /* 姓氏图位——大字灰色，模拟人物头像位 */
 .lead-photo .surname{
-  font-size:clamp(80px,18vw,160px);font-weight:600;color:#d2d2d7;line-height:1;
+  font-size:clamp(80px,16vw,150px);font-weight:600;color:#d2d2d7;line-height:1;
 }
 /* 姓名：链接蓝，对应图片 "John Ternus" */
 .lead-name{margin:22px 0 2px;font-size:clamp(24px,3.4vw,28px);line-height:1.2;font-weight:600;color:var(--link)}
@@ -64,15 +64,14 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
 <div id="preloader" role="status" aria-label="页面加载中"><div class="preloader-ring"></div></div>
 <div id="placeholderToast" role="status" aria-live="polite">敬请期待</div>
 
-<!-- SECTION: localnav —— 顶栏菜单内容保持不变 -->
-<nav class="localnav over-light" id="localnav">
+<!-- SECTION: localnav —— 菜单内容与首页完全一致；顶栏统一首页黑色（不加 over-light）-->
+<nav class="localnav" id="localnav">
   <div class="localnav-inner">
     <a href="members.html" class="localnav-title" id="homeRefresh" title="回到顶部">首岩创客社</a>
     <div class="localnav-right">
       <div class="localnav-links">
         <a href="index.html#home">概览</a>
         <a href="index.html#about">关于创客社</a>
-        <a href="members.html">成员</a>
       </div>
       <a href="index.html#join" class="btn-pill">加入我们</a>
       <button class="localnav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">
@@ -88,7 +87,7 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
   <a href="index.html#life">在创客社创造</a>
   <a href="index.html#join">在创客社学习</a>
   <a href="index.html#about">社团理念</a>
-  <a href="members.html">社团成员</a>
+  <a href="index.html#equipment">社团设备</a>
   <a href="index.html#join">加入我们</a>
 </div>
 
@@ -100,7 +99,7 @@ body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
     <h1>创客社负责人</h1>
   </header>
 
-  <!-- 居中"负责人简介"（细字体）-->
+  <!-- 「负责人简介」（细字体，稍微靠左）-->
   <section class="lead-intro reveal">
     <h2>负责人简介</h2>
   </section>
