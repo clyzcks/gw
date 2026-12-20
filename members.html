@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>创客社成员 - 长乐一中首岩创客社</title>
-<meta name="description" content="长乐一中首岩创客社核心团队介绍：认识带领社员在创造与学习中相互成就的负责人。">
-<meta name="keywords" content="长乐一中,首岩创客社,创客社成员,社长,核心团队">
+<title>创客社负责人 - 长乐一中首岩创客社</title>
+<meta name="description" content="长乐一中首岩创客社负责人介绍：认识带领社员在创造与学习中相互成就的负责人。">
+<meta name="keywords" content="长乐一中,首岩创客社,创客社负责人,社长,核心团队">
 <meta name="author" content="长乐一中首岩创客社">
 <meta name="theme-color" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
@@ -16,31 +16,58 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="创客社成员 - 长乐一中首岩创客社">
-<meta property="og:description" content="认识带领我们探索创客世界的核心团队。">
+<meta property="og:title" content="创客社负责人 - 长乐一中首岩创客社">
+<meta property="og:description" content="认识带领我们探索创客世界的负责人。">
 <meta property="og:url" content="https://clyzcks.github.io/gw/members.html">
 <meta property="og:image" content="https://clyzcks.github.io/gw/favicon-512x512.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="创客社成员 - 长乐一中首岩创客社">
-<meta name="twitter:description" content="认识带领我们探索创客世界的核心团队。">
+<meta name="twitter:title" content="创客社负责人 - 长乐一中首岩创客社">
+<meta name="twitter:description" content="认识带领我们探索创客世界的负责人。">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","name":"创客社成员 - 长乐一中首岩创客社","url":"https://clyzcks.github.io/gw/members.html","isPartOf":{"@type":"WebSite","name":"首岩创客社","url":"https://clyzcks.github.io/gw/"}}
+{"@context":"https://schema.org","@type":"ProfilePage","name":"创客社负责人 - 长乐一中首岩创客社","url":"https://clyzcks.github.io/gw/members.html","isPartOf":{"@type":"WebSite","name":"首岩创客社","url":"https://clyzcks.github.io/gw/"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
-<style>/* 成员页专属局部覆盖：内容顶部留白避免被固定导航栏遮挡、导航栏深色背景 */
-body{padding-top:48px}
-.localnav{background:rgba(22,22,23,.9)}</style>
+<style>
+/* ===== 负责人页专属样式（仿 Apple 管理层页，仅本页 .leadership 生效，不影响首页）===== */
+body.leadership{background:var(--bg);color:var(--text);padding-top:48px}
+/* 页头：左对齐大标题 + 细分隔线（对应图片 "Apple 管理层"）*/
+.lead-head{max-width:980px;margin:0 auto;padding:22px 22px 18px;border-bottom:1px solid #d2d2d7}
+.lead-head h1{margin:0;font-size:clamp(26px,4vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+/* 居中"负责人简介"——细字体（对应图片 "管理层简介"）*/
+.lead-intro{max-width:980px;margin:0 auto;padding:72px 22px 8px;text-align:center}
+.lead-intro h2{margin:0;font-size:clamp(30px,4.6vw,40px);line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--text)}
+/* 成员：单列大图（姓氏图位）+ 蓝色姓名 + 黑色职责 */
+.lead-list{max-width:980px;margin:0 auto;padding:56px 22px 24px}
+.lead-item{margin:0 0 88px}
+.lead-item:last-child{margin-bottom:0}
+.lead-photo{
+  width:100%;aspect-ratio:4/3;background:var(--bg-alt);border-radius:18px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+/* 姓氏图位——大字灰色，模拟人物头像位 */
+.lead-photo .surname{
+  font-size:clamp(80px,18vw,160px);font-weight:600;color:#d2d2d7;line-height:1;
+}
+/* 姓名：链接蓝，对应图片 "John Ternus" */
+.lead-name{margin:22px 0 2px;font-size:clamp(24px,3.4vw,28px);line-height:1.2;font-weight:600;color:var(--link)}
+/* 职责：黑色，对应图片 "CEO" */
+.lead-role{margin:0;font-size:clamp(20px,3vw,24px);line-height:1.25;font-weight:400;color:var(--text)}
+@media (max-width:734px){
+  .lead-intro{padding-top:52px}
+  .lead-item{margin-bottom:64px}
+}
+</style>
 </head>
-<body id="top">
+<body id="top" class="leadership">
 
 <div id="preloader" role="status" aria-label="页面加载中"><div class="preloader-ring"></div></div>
 <div id="placeholderToast" role="status" aria-live="polite">敬请期待</div>
 
-<!-- SECTION: localnav -->
+<!-- SECTION: localnav —— 顶栏菜单内容保持不变 -->
 <nav class="localnav over-light" id="localnav">
   <div class="localnav-inner">
-    <a href="index.html" class="localnav-title">首岩创客社</a>
+    <a href="members.html" class="localnav-title" id="homeRefresh" title="回到顶部">首岩创客社</a>
     <div class="localnav-right">
       <div class="localnav-links">
         <a href="index.html#home">概览</a>
@@ -65,40 +92,47 @@ body{padding-top:48px}
   <a href="index.html#join">加入我们</a>
 </div>
 
-<!-- SECTION: team -->
+<!-- SECTION: leadership —— 仿 Apple 管理层页 -->
 <main>
-<section class="section alt" id="team">
-  <div class="section-head reveal">
-    <h2>认识创客社核心团队。</h2>
-    <p class="sub">他们负责社团的日常运营、技术教学与项目规划，带领每一位社员把想法变成现实。</p>
-  </div>
-  <div class="team-grid">
-    <div class="team-card reveal">
-      <div class="team-avatar">林</div>
-      <h3 class="team-name">林同学</h3>
-      <div class="team-role">社长</div>
-      <p class="team-bio">负责社团整体运营与项目规划，带领创客社不断前行。</p>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">刘</div>
-      <h3 class="team-name">刘同学</h3>
-      <div class="team-role">副社长</div>
-      <p class="team-bio">负责项目管理、社团宣传与教学，擅长社团设备调试与维修。</p>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">陈</div>
-      <h3 class="team-name">陈同学</h3>
-      <div class="team-role">副社长</div>
-      <p class="team-bio">编程达人，掌握 Python、C++ 多种语言，引领社员编程技术进步。</p>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">王</div>
-      <h3 class="team-name">王同学</h3>
-      <div class="team-role">副社长</div>
-      <p class="team-bio">创意十足的建模高手，精通 3D One 等建模软件操作。</p>
-    </div>
-  </div>
-</section>
+
+  <!-- 页头：左对齐大标题 -->
+  <header class="lead-head">
+    <h1>创客社负责人</h1>
+  </header>
+
+  <!-- 居中"负责人简介"（细字体）-->
+  <section class="lead-intro reveal">
+    <h2>负责人简介</h2>
+  </section>
+
+  <!-- 成员：单列大图 + 姓名 + 职责 -->
+  <section class="lead-list">
+
+    <article class="lead-item reveal">
+      <div class="lead-photo"><span class="surname">林</span></div>
+      <h3 class="lead-name">林同学</h3>
+      <p class="lead-role">社长</p>
+    </article>
+
+    <article class="lead-item reveal">
+      <div class="lead-photo"><span class="surname">刘</span></div>
+      <h3 class="lead-name">刘同学</h3>
+      <p class="lead-role">副社长</p>
+    </article>
+
+    <article class="lead-item reveal">
+      <div class="lead-photo"><span class="surname">陈</span></div>
+      <h3 class="lead-name">陈同学</h3>
+      <p class="lead-role">副社长</p>
+    </article>
+
+    <article class="lead-item reveal">
+      <div class="lead-photo"><span class="surname">王</span></div>
+      <h3 class="lead-name">王同学</h3>
+      <p class="lead-role">副社长</p>
+    </article>
+
+  </section>
 </main>
 
 <!-- SECTION: footer -->
@@ -153,5 +187,18 @@ body{padding-top:48px}
 
 <!-- SECTION: script -->
 <script src="js/script.js"></script>
+<script>
+/* 顶栏 logo「首岩创客社」点击 = 刷新并回到顶部（仅本页内联，不改主 script）*/
+(function(){
+  var home = document.getElementById('homeRefresh');
+  if (home) {
+    home.addEventListener('click', function(e){
+      e.preventDefault();
+      window.scrollTo(0, 0);
+      location.reload();
+    });
+  }
+})();
+</script>
 </body>
 </html>

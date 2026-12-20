@@ -239,6 +239,28 @@
   </div>
 </footer>
  
+
+<!-- 首页 logo「首岩创客社」：不在顶部时先平滑回顶；已在顶部时才刷新整页 -->
+<script>
+(function () {
+  var logo = document.querySelector('.localnav-title');
+  if (!logo) return;
+  logo.addEventListener('click', function (e) {
+    e.preventDefault();
+    var atTop = (window.pageYOffset || document.documentElement.scrollTop || 0) <= 5;
+    if (atTop) {
+      window.location.reload();
+    } else {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        window.scrollTo(0, 0);
+      }
+    }
+  });
+})();
+</script>
+
 <!-- SECTION: script -->
 <script src="js/script.js"></script>
 </body>
