@@ -25,10 +25,11 @@
   var animToggle = document.getElementById('animToggle');
   var running = new Set();
   var paused = false;
+  var bgPaused = false;
   function T(x){ return 'translateX(' + x + 'px)'; }
   function track(a){
     running.add(a);
-    if (paused) { a.pause(); }
+    if (paused || bgPaused) { a.pause(); }
     return a;
   }
   function anim(el, frames, dur){
@@ -90,7 +91,7 @@
     while (true) { await cycle(); }
   }
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) { animToggle.style.display = 'none'; }
+  if (reduced && animToggle) { animToggle.style.display = 'none'; }
 
   /* SECTION: preload —— 首屏徽标图片(社徽/校徽/社联)加载完成后才解除黑屏、播放动画 */
   var preloader = document.getElementById('preloader');
@@ -114,12 +115,19 @@
   }
   Promise.all([imgReady(club), imgReady(school), imgReady(fed)]).then(markReady);
   setTimeout(markReady, 6000); /* 兜底：网络异常时也不会永久黑屏 */
-  animToggle.addEventListener('click', function(){
-    paused = !paused;
-    running.forEach(function(a){ paused ? a.pause() : a.play(); });
-    animToggle.classList.toggle('paused', paused);
-    animToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    animToggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+  if (animToggle) {
+    animToggle.addEventListener('click', function(){
+      paused = !paused;
+      running.forEach(function(a){ paused ? a.pause() : a.play(); });
+      animToggle.classList.toggle('paused', paused);
+      animToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      animToggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+    });
+  }
+  /* 切到后台标签页暂停所有 WAAPI 动画, 回前台再按是否手动暂停决定是否继续 */
+  document.addEventListener('visibilitychange', function(){
+    bgPaused = document.hidden;
+    running.forEach(function(a){ if (bgPaused || paused) { a.pause(); } else { a.play(); } });
   });
  
   } else {
@@ -201,16 +209,20 @@
     });
   });
  
-  /* SECTION: reveal */
-  var revealObserver = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
+  /* SECTION: reveal —— 含 IntersectionObserver 特性检测, 老浏览器直接显示终态 */
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+  }
  
   /* SECTION: dynamic-founding-years —— 创办年数随年份自动增加 */
   (function(){
@@ -221,7 +233,8 @@
     });
   })();
 
-  /* SECTION: stats */
+  /* SECTION: stats —— 含 IO 特性检测; 不支持时保留 HTML/dynamic 已写入的终态数字 */
+  if ('IntersectionObserver' in window) {
   var statObserver = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if (entry.isIntersecting) {
@@ -247,6 +260,7 @@
     });
   }, {threshold:0.5});
   document.querySelectorAll('.stat-num').forEach(function(el){ statObserver.observe(el); });
+  }
  
   /* SECTION: equip-carousel */
   var scroller = document.getElementById('equipScroller');
@@ -278,6 +292,16 @@
   if (cy) { cy.textContent = new Date().getFullYear(); }
 
   /* SECTION: footer-accordion */
+  /* 桌面端 button 视觉隐藏但仍可 Tab 聚焦; 置 tabindex=-1 移出焦点序列, 移动端恢复可聚焦 */
+  var footerBtns = document.querySelectorAll('.footer-col button');
+  var desktopMQ = window.matchMedia('(min-width: 835px)');
+  function applyFooterTabindex(){
+    var v = desktopMQ.matches ? '-1' : '0';
+    footerBtns.forEach(function(b){ b.setAttribute('tabindex', v); });
+  }
+  applyFooterTabindex();
+  if (desktopMQ.addEventListener) { desktopMQ.addEventListener('change', applyFooterTabindex); }
+  else if (desktopMQ.addListener) { desktopMQ.addListener(applyFooterTabindex); }
   document.querySelectorAll('.footer-col button').forEach(function(btn){
     btn.addEventListener('click', function(){
       if (window.innerWidth > 834) { return; }
