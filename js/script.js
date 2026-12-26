@@ -333,3 +333,59 @@
     });
   }
 })();
+
+
+/* ============================================================
+   SECTION: video-modal —— 第二个「观看影片」按钮：弹窗内嵌 B 站官方播放器
+   ============================================================ */
+(function(){
+  /* ★ 只需把这里改成你自己的 B 站视频 BV 号（如 'BV1xx411c7mD'），弹窗即可自动播放 */
+  var MOVIE_BVID = 'BV1FvS5zJEBr';
+
+  var btn    = document.getElementById('openMovieModal');
+  var modal  = document.getElementById('videoModal');
+  var frame  = document.getElementById('videoFrame');
+  var jump   = document.getElementById('videoJump');
+  if (!btn || !modal || !frame) { return; }
+
+  function openModal(){
+    var isPlaceholder = !/^BV[0-9A-Za-z]+$/.test(MOVIE_BVID);
+    if (isPlaceholder) {
+      /* 还没填 BV 号时给出提示，不加载错误播放器 */
+      var toast = document.getElementById('placeholderToast');
+      if (toast) {
+        toast.textContent = '请先在 script.js 里填写视频 BV 号';
+        toast.classList.add('show');
+        setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+      }
+      return;
+    }
+    /* B 站官方嵌入接口 */
+    frame.src = 'https://player.bilibili.com/player.html?bvid=' + MOVIE_BVID +
+                '&autoplay=1&high_quality=1&danmaku=0';
+    /* 跳转按钮指向该视频的 B 站页面 */
+    if (jump) { jump.href = 'https://www.bilibili.com/video/' + MOVIE_BVID + '/'; }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('video-modal-open');
+  }
+
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('video-modal-open');
+    frame.src = 'about:blank';   /* 关闭即停止播放，避免后台继续播 */
+  }
+
+  btn.addEventListener('click', openModal);
+
+  /* 点击打叉 / 遮罩关闭 */
+  modal.querySelectorAll('[data-close-video]').forEach(function(el){
+    el.addEventListener('click', closeModal);
+  });
+
+  /* Esc 关闭 + 焦点管理 */
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) { closeModal(); }
+  });
+})();
