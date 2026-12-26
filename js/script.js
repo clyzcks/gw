@@ -404,19 +404,19 @@
     if (!tip) { return; }
     var left = seconds;
     if (num) { num.textContent = left; }
-    tip.style.display = 'flex';
+    tip.classList.add('show');
     if (appFallbackTimer) { clearInterval(appFallbackTimer); }
     appFallbackTimer = setInterval(function(){
       left = left - 1;
       if (left <= 0) {
-        clearInterval(appFallbackTimer); appFallbackTimer = null; tip.style.display = 'none';
+        clearInterval(appFallbackTimer); appFallbackTimer = null; tip.classList.remove('show');
       } else if (num) { num.textContent = left; }
     }, 1000);
   }
   function hideAppFallbackTip(){
     if (appFallbackTimer) { clearInterval(appFallbackTimer); appFallbackTimer = null; }
     var tip = document.getElementById('appFallbackTip');
-    if (tip) { tip.style.display = 'none'; }
+    if (tip) { tip.classList.remove('show'); }
   }
   function biliAppOrWeb(){
     if (!/^BV[0-9A-Za-z]+$/.test(MOVIE_BVID)) { return; }
@@ -444,57 +444,4 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && modal.classList.contains('open')) { closeModal(); }
   });
-})();
-
-
-/* ---- QQ 相关链接：手机优先唤起「QQ」App，3 秒未被拉起则兜底打开网页版 ----
-   加群链接走 QQ 官方加群 scheme（mqqopensdkapi://），其余走 mqq:// 拉起客户端；
-   QQ 不显示倒计时提示；电脑端保持原有新标签页打开网页版的行为。 */
-(function(){
-  var QQ_APP_TIMEOUT = 3000; /* QQ 未被拉起时等待的最长时间 */
-
-  function qqSchemeFor(link){
-    var joinKey = link.getAttribute('data-qq-join');
-    if (joinKey) {
-      /* 加群：套一层 qm.qq.com 加群页，直接落到加群确认界面 */
-      return 'mqqopensdkapi://bizAgent/qm/qr?url=' +
-             encodeURIComponent('https://qm.qq.com/cgi-bin/qm/qr?k=' + joinKey + '&jump_from=weburl');
-    }
-    /* 空间动态 / 图片 / 加群短链：通用 scheme 拉起 QQ 客户端 */
-    return 'mqq://';
-  }
-
-  function bindQQLinks(){
-    var links = document.querySelectorAll('a[data-qq-app]');
-    Array.prototype.forEach.call(links, function(link){
-      if (link.getAttribute('data-qq-bound') === '1') { return; }
-      link.setAttribute('data-qq-bound', '1');
-
-      link.addEventListener('click', function(e){
-        var webUrl = link.getAttribute('href') || '';
-        if (!webUrl) { return; }
-        var isMobile = /Android|HarmonyOS|OpenHarmony|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-
-        /* 电脑端没有 QQ 客户端 scheme，保持浏览器原样打开网页版 */
-        if (!isMobile) { return; }
-
-        e.preventDefault();
-        var t0 = Date.now();
-        window.location.href = qqSchemeFor(link);
-
-        setTimeout(function(){
-          /* 3 秒后仍停留在本页（未被 App 接管）才兜底打开原网页链接 */
-          if (!document.hidden && Date.now() - t0 < QQ_APP_TIMEOUT + 200) {
-            window.location.href = webUrl;
-          }
-        }, QQ_APP_TIMEOUT);
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bindQQLinks);
-  } else {
-    bindQQLinks();
-  }
 })();
