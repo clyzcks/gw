@@ -569,3 +569,37 @@ body.video-modal-open{overflow:hidden}
   .video-modal-panel{gap:16px}
   .video-jump{font-size:14px;padding:10px 22px}
 }
+
+
+/* ============================================================
+   SECTION: app-fallback-tip —— B 站跳转倒计时提示
+   与「敬请期待」(#placeholderToast) 同款深色玻璃胶囊外观；
+   弹出时用「去模糊 + 上浮 + 弹性缩放」的高级入场动画。
+   ============================================================ */
+.app-fallback-tip{
+  display:none;
+  align-items:center;justify-content:center;
+  margin:0 auto;
+  padding:10px 22px;border-radius:980px;
+  background:rgba(29,29,31,.92);color:#f5f5f7;
+  font-size:14px;font-weight:500;letter-spacing:.02em;line-height:1.5;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  white-space:nowrap;
+}
+.app-fallback-tip.show{
+  display:inline-flex;
+  animation:appTipPop .55s cubic-bezier(.16,1,.3,1) both;
+}
+.app-fallback-tip #appFallbackCount{
+  display:inline-block;min-width:1em;text-align:center;
+  font-variant-numeric:tabular-nums;color:#fff;
+}
+@keyframes appTipPop{
+  0%  {opacity:0;transform:translateY(14px) scale(.82);filter:blur(8px)}
+  55% {opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .app-fallback-tip.show{animation:none;opacity:1;transform:none;filter:none}
+}
