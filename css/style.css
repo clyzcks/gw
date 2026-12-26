@@ -502,3 +502,70 @@ body.leadership{margin:0;background:var(--bg);color:var(--text);padding-top:48px
   .lead-intro{margin-top:6rem}
   .lead-intro+.lead-photo{margin-top:4.5rem}
 }
+
+
+/* ============================================================
+   SECTION: video-modal —— B 站播放器弹窗
+   第二个「观看影片」按钮点击后弹出：视频窗口 + 白色跳转按钮 + 右上角关闭
+   ============================================================ */
+
+/* button 复用 .btn-white 时重置浏览器默认外观 */
+button.btn-white{border:none;cursor:pointer;font-family:inherit;line-height:1.2}
+
+.video-modal{
+  position:fixed;inset:0;z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .28s ease,visibility .28s ease;
+}
+.video-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+
+/* 半透明遮罩 */
+.video-modal-backdrop{
+  position:absolute;inset:0;background:rgba(0,0,0,.72);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+
+/* 白色卡片容器 */
+.video-modal-panel{
+  position:relative;z-index:1;
+  width:min(880px,100%);
+  background:#fff;border-radius:18px;
+  padding:22px;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+  transform:translateY(14px) scale(.98);
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+.video-modal.open .video-modal-panel{transform:translateY(0) scale(1)}
+
+/* 右上角打叉关闭按钮 */
+.video-modal-close{
+  position:absolute;top:12px;right:12px;
+  width:34px;height:34px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:none;border-radius:50%;cursor:pointer;
+  background:rgba(0,0,0,.06);color:#1d1d1f;
+  transition:background-color .2s ease,transform .2s ease;
+}
+.video-modal-close:hover{background:rgba(0,0,0,.12);transform:rotate(90deg)}
+.video-modal-close svg{width:18px;height:18px;display:block}
+
+/* 16:9 播放器窗口 */
+.video-frame{
+  position:relative;width:100%;
+  aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;
+}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+/* 播放窗口下方的白色跳转按钮 */
+.video-jump{margin-top:2px}
+
+/* 弹窗打开时锁定背景滚动 */
+body.video-modal-open{overflow:hidden}
+
+@media (max-width:600px){
+  .video-modal{padding:14px}
+  .video-modal-panel{padding:14px;border-radius:14px}
+}
