@@ -341,6 +341,9 @@
 (function(){
   /* ★ 影片 BV 号：弹窗播放器与「跳转哔哩哔哩观看」按钮共用 */
   var MOVIE_BVID = 'BV1FvS5zJEBr';
+  /* 官方嵌入所需 aid / cid：换视频时需连同 BV 号一起，从 B 站「嵌入代码」里取 */
+  var MOVIE_AID  = '117849976741305';
+  var MOVIE_CID  = '44782846298';
 
   var btn    = document.getElementById('openMovieModal');
   var modal  = document.getElementById('videoModal');
@@ -360,8 +363,9 @@
       }
       return;
     }
-    /* B 站官方嵌入接口 */
-    frame.src = 'https://player.bilibili.com/player.html?bvid=' + MOVIE_BVID +
+    /* B 站官方嵌入接口：isOutside/aid/bvid/cid/p 取自官方「嵌入代码」，缺一不可 */
+    frame.src = 'https://player.bilibili.com/player.html?isOutside=true' +
+                '&aid=' + MOVIE_AID + '&bvid=' + MOVIE_BVID + '&cid=' + MOVIE_CID + '&p=1' +
                 '&autoplay=1&high_quality=1&danmaku=0';
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
@@ -389,7 +393,7 @@
 
   /* ---- 白色弹丸按钮：直接唤起「哔哩哔哩」App 播放该视频 ----
      手机/平板走 bilibili:// 官方 scheme 拉起客户端；
-     1.2 秒内未被拉起（未装 App 等）自动兜底打开网页版；
+     5 秒内未被拉起（未装 App 等）自动兜底打开网页版；
      电脑端没有客户端，直接新标签页打开网页版。 */
   function biliAppOrWeb(){
     if (!/^BV[0-9A-Za-z]+$/.test(MOVIE_BVID)) { return; }
@@ -405,10 +409,10 @@
     var t0 = Date.now();
     window.location.href = appUrl;
     setTimeout(function(){
-      if (!document.hidden && (Date.now() - t0) < 2600) {
+      if (!document.hidden && (Date.now() - t0) < 5200) {
         window.location.href = webUrl;
       }
-    }, 1200);
+    }, 5000);
   }
 
   if (jump) { jump.addEventListener('click', biliAppOrWeb); }
