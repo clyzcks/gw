@@ -339,8 +339,8 @@
    SECTION: video-modal —— 第二个「观看影片」按钮：弹窗内嵌 B 站官方播放器
    ============================================================ */
 (function(){
-  /* ★ 只需把这里改成你自己的 B 站视频 BV 号（如 'BV1xx411c7mD'），弹窗即可自动播放 */
-  var MOVIE_BVID = 'BV1FvS5zJEBr';
+  /* ★ 影片 BV 号：弹窗播放器与「跳转哔哩哔哩观看」按钮共用 */
+  var MOVIE_BVID = 'BV1CFSGYKEHG';
 
   var btn    = document.getElementById('openMovieModal');
   var modal  = document.getElementById('videoModal');
@@ -363,8 +363,6 @@
     /* B 站官方嵌入接口 */
     frame.src = 'https://player.bilibili.com/player.html?bvid=' + MOVIE_BVID +
                 '&autoplay=1&high_quality=1&danmaku=0';
-    /* 跳转按钮指向该视频的 B 站页面 */
-    if (jump) { jump.href = 'https://www.bilibili.com/video/' + MOVIE_BVID + '/'; }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
     document.body.classList.add('video-modal-open');
@@ -379,10 +377,41 @@
 
   btn.addEventListener('click', openModal);
 
-  /* 点击打叉 / 遮罩关闭 */
+  /* 关闭方式：点视频与按钮以外的遮罩 / 空白区域，或按 Esc（已无打叉按钮） */
   modal.querySelectorAll('[data-close-video]').forEach(function(el){
-    el.addEventListener('click', closeModal);
+    el.addEventListener('click', function(e){
+      /* panel 是透明容器：只有点在它自身空白处才关闭，不误伤视频和按钮 */
+      if (el.classList.contains('video-modal-panel') && e.target !== el) { return; }
+      closeModal();
+    });
   });
+
+
+  /* ---- 白色弹丸按钮：直接唤起「哔哩哔哩」App 播放该视频 ----
+     手机/平板走 bilibili:// 官方 scheme 拉起客户端；
+     1.2 秒内未被拉起（未装 App 等）自动兜底打开网页版；
+     电脑端没有客户端，直接新标签页打开网页版。 */
+  function biliAppOrWeb(){
+    if (!/^BV[0-9A-Za-z]+$/.test(MOVIE_BVID)) { return; }
+    var webUrl   = 'https://www.bilibili.com/video/' + MOVIE_BVID + '/';
+    var appUrl   = 'bilibili://video/' + MOVIE_BVID;
+    var isMobile = /Android|HarmonyOS|OpenHarmony|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+
+    if (!isMobile) {
+      window.open(webUrl, '_blank', 'noopener');
+      return;
+    }
+
+    var t0 = Date.now();
+    window.location.href = appUrl;
+    setTimeout(function(){
+      if (!document.hidden && (Date.now() - t0) < 2600) {
+        window.location.href = webUrl;
+      }
+    }, 1200);
+  }
+
+  if (jump) { jump.addEventListener('click', biliAppOrWeb); }
 
   /* Esc 关闭 + 焦点管理 */
   document.addEventListener('keydown', function(e){
