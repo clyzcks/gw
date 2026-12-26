@@ -377,6 +377,7 @@
     modal.setAttribute('aria-hidden','true');
     document.body.classList.remove('video-modal-open');
     frame.src = 'about:blank';   /* 关闭即停止播放，避免后台继续播 */
+    hideAppFallbackTip();
   }
 
   btn.addEventListener('click', openModal);
@@ -395,6 +396,28 @@
      手机/平板走 bilibili:// 官方 scheme 拉起客户端；
      5 秒内未被拉起（未装 App 等）自动兜底打开网页版；
      电脑端没有客户端，直接新标签页打开网页版。 */
+  var APP_LAUNCH_TIMEOUT = 3000; /* 未装 App 时等待拉起的最长时间 */
+  var appFallbackTimer = null;
+  function showAppFallbackTip(seconds){
+    var tip = document.getElementById('appFallbackTip');
+    var num = document.getElementById('appFallbackCount');
+    if (!tip) { return; }
+    var left = seconds;
+    if (num) { num.textContent = left; }
+    tip.style.display = 'flex';
+    if (appFallbackTimer) { clearInterval(appFallbackTimer); }
+    appFallbackTimer = setInterval(function(){
+      left = left - 1;
+      if (left <= 0) {
+        clearInterval(appFallbackTimer); appFallbackTimer = null; tip.style.display = 'none';
+      } else if (num) { num.textContent = left; }
+    }, 1000);
+  }
+  function hideAppFallbackTip(){
+    if (appFallbackTimer) { clearInterval(appFallbackTimer); appFallbackTimer = null; }
+    var tip = document.getElementById('appFallbackTip');
+    if (tip) { tip.style.display = 'none'; }
+  }
   function biliAppOrWeb(){
     if (!/^BV[0-9A-Za-z]+$/.test(MOVIE_BVID)) { return; }
     var webUrl   = 'https://www.bilibili.com/video/' + MOVIE_BVID + '/';
@@ -408,11 +431,11 @@
 
     var t0 = Date.now();
     window.location.href = appUrl;
+    showAppFallbackTip(APP_LAUNCH_TIMEOUT / 1000);
     setTimeout(function(){
-      if (!document.hidden && (Date.now() - t0) < 5200) {
-        window.location.href = webUrl;
-      }
-    }, 5000);
+      hideAppFallbackTip();
+      if (!document.hidden) { window.location.href = webUrl; }
+    }, APP_LAUNCH_TIMEOUT);
   }
 
   if (jump) { jump.addEventListener('click', biliAppOrWeb); }
@@ -421,4 +444,57 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && modal.classList.contains('open')) { closeModal(); }
   });
+})();
+
+
+/* ---- QQ 相关链接：手机优先唤起「QQ」App，3 秒未被拉起则兜底打开网页版 ----
+   加群链接走 QQ 官方加群 scheme（mqqopensdkapi://），其余走 mqq:// 拉起客户端；
+   QQ 不显示倒计时提示；电脑端保持原有新标签页打开网页版的行为。 */
+(function(){
+  var QQ_APP_TIMEOUT = 3000; /* QQ 未被拉起时等待的最长时间 */
+
+  function qqSchemeFor(link){
+    var joinKey = link.getAttribute('data-qq-join');
+    if (joinKey) {
+      /* 加群：套一层 qm.qq.com 加群页，直接落到加群确认界面 */
+      return 'mqqopensdkapi://bizAgent/qm/qr?url=' +
+             encodeURIComponent('https://qm.qq.com/cgi-bin/qm/qr?k=' + joinKey + '&jump_from=weburl');
+    }
+    /* 空间动态 / 图片 / 加群短链：通用 scheme 拉起 QQ 客户端 */
+    return 'mqq://';
+  }
+
+  function bindQQLinks(){
+    var links = document.querySelectorAll('a[data-qq-app]');
+    Array.prototype.forEach.call(links, function(link){
+      if (link.getAttribute('data-qq-bound') === '1') { return; }
+      link.setAttribute('data-qq-bound', '1');
+
+      link.addEventListener('click', function(e){
+        var webUrl = link.getAttribute('href') || '';
+        if (!webUrl) { return; }
+        var isMobile = /Android|HarmonyOS|OpenHarmony|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+
+        /* 电脑端没有 QQ 客户端 scheme，保持浏览器原样打开网页版 */
+        if (!isMobile) { return; }
+
+        e.preventDefault();
+        var t0 = Date.now();
+        window.location.href = qqSchemeFor(link);
+
+        setTimeout(function(){
+          /* 3 秒后仍停留在本页（未被 App 接管）才兜底打开原网页链接 */
+          if (!document.hidden && Date.now() - t0 < QQ_APP_TIMEOUT + 200) {
+            window.location.href = webUrl;
+          }
+        }, QQ_APP_TIMEOUT);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindQQLinks);
+  } else {
+    bindQQLinks();
+  }
 })();
