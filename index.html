@@ -260,20 +260,16 @@
 </script>
 
 <!-- SECTION: video-modal —— B 站官方播放器弹窗（由第二个「观看影片」按钮触发） -->
-<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="影片播放" aria-hidden="true">
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="影片播放，点击视频以外区域可关闭" aria-hidden="true">
   <div class="video-modal-backdrop" data-close-video></div>
-  <div class="video-modal-panel">
-    <button type="button" class="video-modal-close" data-close-video aria-label="关闭播放">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
+  <div class="video-modal-panel" data-close-video>
     <div class="video-frame">
       <iframe id="videoFrame" src="about:blank" title="哔哩哔哩影片播放器"
               scrolling="no" frameborder="0"
               allow="autoplay; fullscreen; picture-in-picture; encrypted-media; hdls; hid"
               allowfullscreen></iframe>
     </div>
-    <a class="btn-white video-jump" id="videoJump" href="https://space.bilibili.com/1249657163"
-       target="_blank" rel="noopener noreferrer">跳转哔哩哔哩观看</a>
+    <button type="button" class="video-jump" id="videoJump">跳转哔哩哔哩观看</button>
   </div>
 </div>
 
