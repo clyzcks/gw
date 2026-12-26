@@ -340,7 +340,7 @@
    ============================================================ */
 (function(){
   /* ★ 影片 BV 号：弹窗播放器与「跳转哔哩哔哩观看」按钮共用 */
-  var MOVIE_BVID = 'BV1CFSGYKEHG';
+  var MOVIE_BVID = 'BV1FvS5zJEBr';
 
   var btn    = document.getElementById('openMovieModal');
   var modal  = document.getElementById('videoModal');
